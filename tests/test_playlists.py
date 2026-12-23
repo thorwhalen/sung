@@ -330,7 +330,8 @@ def test_a_mark_that_makes_another_letter_counts(name, other):
     )
 
 
-def test_an_accent_that_was_typed_counts():
-    schoen, schon = candidate("Schön", ["A"], 0), candidate("Schon", ["A"], 100)
+@pytest.mark.parametrize("title", ["Schön", "Schön - Remastered 2011"])
+def test_an_accent_that_was_typed_counts(title):
+    schoen, schon = candidate(title, ["A"], 0), candidate("Schon", ["A"], 90)
     assert _score_candidate(schoen, "Schön", None) > _score_candidate(schon, "Schön", None)
     assert _score_candidate(schon, "Schon", None) > _score_candidate(schoen, "Schon", None)

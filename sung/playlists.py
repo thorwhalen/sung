@@ -170,13 +170,16 @@ def _score_candidate(
     # Title match: exact > prefix > substring
     if cn == qn:
         score += 100
-        typed = _normalize(query_name, keep_accents=True)
-        if typed not in (qn, _normalize(cand_name, keep_accents=True)):
-            score -= 15  # an accent was typed that is not there: outweighs popularity
     elif cn.startswith(qn) or qn.startswith(cn):
         score += 60
     elif qn in cn or cn in qn:
         score += 30
+
+    # An accent that was typed counts: "Schön - Remastered" goes before "Schon"
+    typed = _normalize(query_name, keep_accents=True)
+    found = _normalize(cand_name, keep_accents=True)
+    if typed != qn and not (found.startswith(typed) or typed.startswith(found)):
+        score -= 50
 
     # Artist match (only if user provided one)
     if query_artist:

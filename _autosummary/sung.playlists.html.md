@@ -63,6 +63,8 @@ Accepts:
 ('Clocks', 'Coldplay')
 >>> parse_song_descriptor("Clocks by Coldplay")
 ('Clocks', 'Coldplay')
+>>> parse_song_descriptor("Stand by Me by Ben E. King")
+('Stand by Me', 'Ben E. King')
 >>> parse_song_descriptor(("Believer", "Imagine Dragons"))
 ('Believer', 'Imagine Dragons')
 >>> parse_song_descriptor({"name": "Fix You", "artist": "Coldplay"})
@@ -72,7 +74,7 @@ Accepts:
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### sung.playlists.playlist_from_songs(descriptors, playlist_name='New Playlist', , public=True, market=None, search_limit=10, skip_missing=True, client=None)
+### sung.playlists.playlist_from_songs(descriptors, playlist_name='New Playlist', `*`, public=True, market=None, search_limit=10, skip_missing=True, client=None)
 
 Search for each song, then create a playlist with the resolved tracks.
 
@@ -86,7 +88,7 @@ descriptors that could not be resolved.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Playlist`](sung.base.html.md#sung.base.Playlist)], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`SongMatch`](#sung.playlists.SongMatch)]]
 
-### sung.playlists.resolve_song(descriptor, , market=None, search_limit=10, ambiguous_score_gap=10.0, client=None)
+### sung.playlists.resolve_song(descriptor, `*`, market=None, search_limit=10, ambiguous_score_gap=10.0, client=None)
 
 Resolve one song descriptor to a Spotify track via search + ranking.
 
@@ -94,10 +96,14 @@ Returns a [`SongMatch`](#sung.playlists.SongMatch) with the best candidate selec
 is flagged `ambiguous` when the top two candidates score within
 `ambiguous_score_gap` of each other (callers may want to confirm).
 
+A string such as `"Stand by Me"` can be a title and an artist or a title alone. It
+is read as a title and an artist first; when that finds no such song by that artist,
+the whole text is searched as a title, and kept if a track has that title.
+
 * **Return type:**
   [`SongMatch`](#sung.playlists.SongMatch)
 
-### sung.playlists.resolve_songs(descriptors, , market=None, search_limit=10, client=None)
+### sung.playlists.resolve_songs(descriptors, `*`, market=None, search_limit=10, client=None)
 
 Resolve a list of descriptors. See [`resolve_song()`](#sung.playlists.resolve_song).
 

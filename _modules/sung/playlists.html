@@ -272,6 +272,7 @@
 <span class="sd">ranked candidate list, which the CLI uses to surface ambiguous matches.</span>
 <span class="sd">"""</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
@@ -316,6 +317,9 @@
 
 
 
+<span class="n">_BY</span> <span class="o">=</span> <span class="s2">" by "</span>
+
+
 <div class="viewcode-block" id="parse_song_descriptor">
 <a class="viewcode-back" href="../../_autosummary/sung.playlists.html#sung.parse_song_descriptor">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_song_descriptor</span><span class="p">(</span><span class="n">descriptor</span><span class="p">:</span> <span class="n">SongDescriptor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
@@ -334,6 +338,8 @@
 <span class="sd">    ('Clocks', 'Coldplay')</span>
 <span class="sd">    &gt;&gt;&gt; parse_song_descriptor("Clocks by Coldplay")</span>
 <span class="sd">    ('Clocks', 'Coldplay')</span>
+<span class="sd">    &gt;&gt;&gt; parse_song_descriptor("Stand by Me by Ben E. King")</span>
+<span class="sd">    ('Stand by Me', 'Ben E. King')</span>
 <span class="sd">    &gt;&gt;&gt; parse_song_descriptor(("Believer", "Imagine Dragons"))</span>
 <span class="sd">    ('Believer', 'Imagine Dragons')</span>
 <span class="sd">    &gt;&gt;&gt; parse_song_descriptor({"name": "Fix You", "artist": "Coldplay"})</span>
@@ -358,18 +364,36 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">descriptor</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">descriptor</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="c1"># Try "Title - Artist", "Title — Artist", "Title – Artist", "Title by Artist"</span>
-        <span class="k">for</span> <span class="n">sep</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">" — "</span><span class="p">,</span> <span class="s2">" – "</span><span class="p">,</span> <span class="s2">" - "</span><span class="p">,</span> <span class="s2">" by "</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">sep</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">" — "</span><span class="p">,</span> <span class="s2">" – "</span><span class="p">,</span> <span class="s2">" - "</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">sep</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
                 <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">left</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">right</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_BY</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>  <span class="c1"># the last one: a title may hold the word too</span>
+            <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="n">_BY</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">left</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">right</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">text</span><span class="p">,</span> <span class="kc">None</span>
 
     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported song descriptor type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">descriptor</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalnum</span><span class="p">())</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">keep_accents</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Letters and digits only, lower-case, and Latin letters without their accents.</span>
+
+<span class="sd">    In other scripts a mark can make another letter (the Japanese pa and ha), so it stays.</span>
+
+<span class="sd">    &gt;&gt;&gt; _normalize("Beyoncé - Déjà Vu!"), _normalize("Déjà Vu", keep_accents=True)</span>
+<span class="sd">    ('beyoncedejavu', 'déjàvu')</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_without_accent</span><span class="p">(</span><span class="n">ch</span><span class="p">):</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">,</span> <span class="n">ch</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">base</span> <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="k">else</span> <span class="n">ch</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalnum</span><span class="p">())</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">keep_accents</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">_without_accent</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_same_song</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -406,6 +430,12 @@
     <span class="k">elif</span> <span class="n">qn</span> <span class="ow">in</span> <span class="n">cn</span> <span class="ow">or</span> <span class="n">cn</span> <span class="ow">in</span> <span class="n">qn</span><span class="p">:</span>
         <span class="n">score</span> <span class="o">+=</span> <span class="mi">30</span>
 
+    <span class="c1"># An accent that was typed counts: "Schön - Remastered" goes before "Schon"</span>
+    <span class="n">typed</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">query_name</span><span class="p">,</span> <span class="n">keep_accents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">cand_name</span><span class="p">,</span> <span class="n">keep_accents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">typed</span> <span class="o">!=</span> <span class="n">qn</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">typed</span> <span class="ow">in</span> <span class="n">found</span> <span class="ow">or</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">typed</span><span class="p">):</span>
+        <span class="n">score</span> <span class="o">-=</span> <span class="mi">50</span>
+
     <span class="c1"># Artist match (only if user provided one)</span>
     <span class="k">if</span> <span class="n">query_artist</span><span class="p">:</span>
         <span class="n">qa</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">query_artist</span><span class="p">)</span>
@@ -435,6 +465,23 @@
     <span class="k">return</span> <span class="n">score</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_title_by_artist</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">artist</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""True if ``candidate`` is a version of the song ``name`` by just that ``artist``.</span>
+
+<span class="sd">    &gt;&gt;&gt; stand = {"name": "Stand - Live", "artists": [{"name": "The Me"}]}</span>
+<span class="sd">    &gt;&gt;&gt; _is_title_by_artist(stand, "Stand", "me"), _is_title_by_artist(stand, "Stand", "M")</span>
+<span class="sd">    (True, False)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_artist_key</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"the "</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_normalize</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="n">_artist_key</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span> <span class="o">==</span> <span class="n">_artist_key</span><span class="p">(</span><span class="n">artist</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"artists"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="p">)</span>
+
+
 <div class="viewcode-block" id="resolve_song">
 <a class="viewcode-back" href="../../_autosummary/sung.playlists.html#sung.resolve_song">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">resolve_song</span><span class="p">(</span>
@@ -450,27 +497,51 @@
 <span class="sd">    Returns a :class:`SongMatch` with the best candidate selected. The match</span>
 <span class="sd">    is flagged ``ambiguous`` when the top two candidates score within</span>
 <span class="sd">    ``ambiguous_score_gap`` of each other (callers may want to confirm).</span>
+
+<span class="sd">    A string such as ``"Stand by Me"`` can be a title and an artist or a title alone. It</span>
+<span class="sd">    is read as a title and an artist first; when that finds no such song by that artist,</span>
+<span class="sd">    the whole text is searched as a title, and kept if a track has that title.</span>
 <span class="sd">    """</span>
-    <span class="n">name</span><span class="p">,</span> <span class="n">artist</span> <span class="o">=</span> <span class="n">parse_song_descriptor</span><span class="p">(</span><span class="n">descriptor</span><span class="p">)</span>
 
-    <span class="c1"># Use Spotify field-qualified search when we have an artist</span>
-    <span class="k">if</span> <span class="n">artist</span><span class="p">:</span>
-        <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'track:"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">" artist:"</span><span class="si">{</span><span class="n">artist</span><span class="si">}</span><span class="s1">"'</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'track:"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">"'</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ranked_candidates</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">):</span>
+        <span class="c1"># Use Spotify field-qualified search when we have an artist</span>
+        <span class="k">if</span> <span class="n">artist</span><span class="p">:</span>
+            <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'track:"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">" artist:"</span><span class="si">{</span><span class="n">artist</span><span class="si">}</span><span class="s1">"'</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'track:"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">"'</span>
 
-    <span class="n">candidates</span> <span class="o">=</span> <span class="n">search_tracks</span><span class="p">(</span>
-        <span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="n">market</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">search_limit</span><span class="p">,</span> <span class="n">client</span><span class="o">=</span><span class="n">client</span>
-    <span class="p">)</span>
-
-    <span class="c1"># Fallback: if a qualified search returns nothing, try a plain query</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
-        <span class="n">plain</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">artist</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">artist</span> <span class="k">else</span> <span class="n">name</span>
         <span class="n">candidates</span> <span class="o">=</span> <span class="n">search_tracks</span><span class="p">(</span>
-            <span class="n">query</span><span class="o">=</span><span class="n">plain</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="n">market</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">search_limit</span><span class="p">,</span> <span class="n">client</span><span class="o">=</span><span class="n">client</span>
+            <span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="n">market</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">search_limit</span><span class="p">,</span> <span class="n">client</span><span class="o">=</span><span class="n">client</span>
         <span class="p">)</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
+        <span class="c1"># Fallback: if a qualified search returns nothing, try a plain query</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
+            <span class="n">plain</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">artist</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">artist</span> <span class="k">else</span> <span class="n">name</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">search_tracks</span><span class="p">(</span>
+                <span class="n">query</span><span class="o">=</span><span class="n">plain</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="n">market</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">search_limit</span><span class="p">,</span> <span class="n">client</span><span class="o">=</span><span class="n">client</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">_score_candidate</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">),</span>
+            <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">name</span><span class="p">,</span> <span class="n">artist</span> <span class="o">=</span> <span class="n">parse_song_descriptor</span><span class="p">(</span><span class="n">descriptor</span><span class="p">)</span>
+    <span class="n">scored</span> <span class="o">=</span> <span class="n">_ranked_candidates</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">descriptor</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">artist</span><span class="p">:</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="n">descriptor</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">split_on_by</span> <span class="o">=</span> <span class="n">title</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="n">_BY</span><span class="si">}{</span><span class="n">artist</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">split_on_by</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">scored</span> <span class="ow">and</span> <span class="n">_is_title_by_artist</span><span class="p">(</span><span class="n">scored</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">as_title</span> <span class="o">=</span> <span class="n">_ranked_candidates</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">as_title</span> <span class="ow">and</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">as_title</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
+                <span class="n">_normalize</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">,</span> <span class="n">scored</span> <span class="o">=</span> <span class="n">title</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">as_title</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">scored</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">SongMatch</span><span class="p">(</span>
             <span class="n">descriptor</span><span class="o">=</span><span class="n">descriptor</span><span class="p">,</span>
             <span class="n">query_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
@@ -480,11 +551,6 @@
             <span class="n">not_found</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="n">scored</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-        <span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">_score_candidate</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">artist</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">),</span>
-        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-        <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="p">)</span>
     <span class="n">best</span><span class="p">,</span> <span class="n">best_score</span> <span class="o">=</span> <span class="n">scored</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">runner_up</span> <span class="o">=</span> <span class="n">scored</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scored</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="n">runner_up_score</span> <span class="o">=</span> <span class="n">scored</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scored</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">)</span>
@@ -733,7 +799,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=995b0831"></script>
+</div><script src="../../_static/documentation_options.js?v=301b7c57"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

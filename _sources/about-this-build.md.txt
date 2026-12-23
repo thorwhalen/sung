@@ -5,21 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-23 11:38 UTC** from commit <a href="https://github.com/thorwhalen/sung/commit/326d958501f46dd5c022767b8647012c1280b9cc"><code>326d958</code></a> on branch <code>main</code>, for **sung 0.0.36** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 21:43 UTC** from commit <a href="https://github.com/thorwhalen/sung/commit/4140cb9086d58dc47ff446e65c3772970cd35349"><code>4140cb9</code></a> on branch <code>main</code>, for **sung 0.0.37** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.36) is ahead of the latest release on PyPI (0.0.35): these docs describe unreleased code.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/sung/commit/326d958501f46dd5c022767b8647012c1280b9cc"><code>326d958501f46dd5c022767b8647012c1280b9cc</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/sung/commit/4140cb9086d58dc47ff446e65c3772970cd35349"><code>4140cb9086d58dc47ff446e65c3772970cd35349</code></a> |
 | Branch | <code>main</code> |
-| Tags at this commit | <code>0.0.36</code> |
+| Tags at this commit | <code>0.0.37</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/thorwhalen/sung</code> |
 
@@ -28,15 +26,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>thorwhalen/sung</code> |
-| Run | <a href="https://github.com/thorwhalen/sung/actions/runs/45166674526">45166674526</a> |
+| Run | <a href="https://github.com/thorwhalen/sung/actions/runs/51444671333">51444671333</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>3ad35fe04dd4da11290bf70ca3a0d5e21839e9d0</code> (in the history of the built commit) |
+| Event commit | <code>39933b8911786f9e61e14216787e1905b96945c5</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.25 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +53,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/sung/0.0.35/">0.0.35</a>, older than the documented version (0.0.36).
+Latest release: <a href="https://pypi.org/project/sung/0.0.37/">0.0.37</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/sung && cd sung
-git checkout 326d958501f46dd5c022767b8647012c1280b9cc
-pip install "epythet==0.2.25"
+git checkout 4140cb9086d58dc47ff446e65c3772970cd35349
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/ misc/
 ```
 

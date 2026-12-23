@@ -290,6 +290,7 @@
     <span class="n">extractor</span><span class="p">,</span>
     <span class="n">convert_date</span><span class="p">,</span>
     <span class="n">cast_track_key</span><span class="p">,</span>
+    <span class="n">ensure_playlist_id</span><span class="p">,</span>
     <span class="n">ensure_track_id</span><span class="p">,</span>
     <span class="n">SearchTypeT</span><span class="p">,</span>
     <span class="n">TrackId</span><span class="p">,</span>
@@ -354,12 +355,28 @@
 <span class="n">TrackKeySpec</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="n">TrackId</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">slice</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">TrackId</span><span class="p">]]</span>
 
 
+<span class="c1"># The most items the Spotify Web API takes in one request</span>
+<span class="n">_MAX_TRACKS_PER_REQUEST</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">_MAX_PLAYLIST_ITEMS_PER_REQUEST</span> <span class="o">=</span> <span class="mi">100</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_chunks</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    &gt;&gt;&gt; list(_chunks([1, 2, 3, 4, 5], 2))</span>
+<span class="sd">    [[1, 2], [3, 4], [5]]</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">),</span> <span class="n">size</span><span class="p">))</span>
+
+
 <div class="viewcode-block" id="track_ids_to_metas">
 <a class="viewcode-back" href="../../_autosummary/sung.base.html#sung.track_ids_to_metas">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">track_ids_to_metas</span><span class="p">(</span><span class="n">track_ids</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Convert track IDs to track metadata using the Spotify client."""</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">tracks</span><span class="p">(</span><span class="n">track_ids</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">response</span><span class="p">[</span><span class="s2">"tracks"</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">meta</span>
+        <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">_chunks</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">track_ids</span><span class="p">),</span> <span class="n">_MAX_TRACKS_PER_REQUEST</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">tracks</span><span class="p">(</span><span class="n">chunk</span><span class="p">)[</span><span class="s2">"tracks"</span><span class="p">]</span>
+    <span class="p">]</span></div>
 
 
 
@@ -678,13 +695,13 @@
 <div class="viewcode-block" id="PlaylistReader">
 <a class="viewcode-back" href="../../_autosummary/sung.base.html#sung.PlaylistReader">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PlaylistReader</span><span class="p">(</span><span class="n">Tracks</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">TrackId</span><span class="p">,</span> <span class="n">TrackMetadata</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">"""Read-only access to a Spotify playlist."""</span>
+<span class="w">    </span><span class="sd">"""Read-only access to a Spotify playlist, given its id, url, uri or href."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">playlist_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">client</span> <span class="o">=</span> <span class="n">get_spotify_client</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span> <span class="o">=</span> <span class="n">playlist_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span> <span class="o">=</span> <span class="n">ensure_playlist_id</span><span class="p">(</span><span class="n">playlist_id</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_tracks</span><span class="p">:</span> <span class="n">Tracks</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Will be a Tracks instance</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -770,19 +787,24 @@
             <span class="n">track_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">track_list</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">track_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">track_list</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">track_list</span><span class="p">),</span> <span class="mi">100</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">playlist_add_items</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span><span class="p">,</span> <span class="n">track_list</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">100</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_invalidate_cache</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">_chunks</span><span class="p">(</span><span class="n">track_list</span><span class="p">,</span> <span class="n">_MAX_PLAYLIST_ITEMS_PER_REQUEST</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">playlist_add_items</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span><span class="p">,</span> <span class="n">chunk</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>  <span class="c1"># a request may fail after others succeeded</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_invalidate_cache</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">delete_songs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">track_list</span><span class="p">:</span> <span class="n">TrackId</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">TrackId</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">track_list</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">track_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">track_list</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">track_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">track_list</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">playlist_remove_all_occurrences_of_items</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span><span class="p">,</span> <span class="n">track_list</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_invalidate_cache</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">_chunks</span><span class="p">(</span><span class="n">track_list</span><span class="p">,</span> <span class="n">_MAX_PLAYLIST_ITEMS_PER_REQUEST</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">playlist_remove_all_occurrences_of_items</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">playlist_id</span><span class="p">,</span> <span class="n">chunk</span>
+                <span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>  <span class="c1"># a request may fail after others succeeded</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_invalidate_cache</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">extend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">track_list</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">TrackId</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add_songs</span><span class="p">(</span><span class="n">track_list</span><span class="p">)</span>
@@ -791,7 +813,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">track_id</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_invalidate_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_tracks</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Invalidate the cached Tracks instance</span>
+<span class="w">        </span><span class="sd">"""Forget the tracks, and everything computed from them."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tracks</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">cached_property</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Playlist.create_from_track_list">
 <a class="viewcode-back" href="../../_autosummary/sung.base.html#sung.Playlist.create_from_track_list">[docs]</a>
@@ -919,7 +946,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=995b0831"></script>
+</div><script src="../../_static/documentation_options.js?v=301b7c57"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

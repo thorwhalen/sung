@@ -124,7 +124,7 @@ because that version claims to be more correct than the official Spotify API spe
 | [`Type8`](#sung.pydantic_models.Type8)(\*values)                                    |    |
 | [`Type9`](#sung.pydantic_models.Type9)(\*values)                                    |    |
 
-### *class* sung.pydantic_models.AlbumBase(, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri)
+### *class* sung.pydantic_models.AlbumBase(`*`, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri)
 
 Bases: `BaseModel`
 
@@ -136,7 +136,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
-### *class* sung.pydantic_models.AlbumObject(, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists, tracks, copyrights, external_ids, genres, label, popularity)
+### *class* sung.pydantic_models.AlbumObject(`*`, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists, tracks, copyrights, external_ids, genres, label, popularity)
 
 Bases: [`AlbumBase`](#sung.pydantic_models.AlbumBase)
 
@@ -144,7 +144,7 @@ Bases: [`AlbumBase`](#sung.pydantic_models.AlbumBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AlbumRestrictionObject(, reason=None)
+### *class* sung.pydantic_models.AlbumRestrictionObject(`*`, reason=None)
 
 Bases: `BaseModel`
 
@@ -156,7 +156,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
-### *class* sung.pydantic_models.ArtistDiscographyAlbumObject(, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists, album_group)
+### *class* sung.pydantic_models.ArtistDiscographyAlbumObject(`*`, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists, album_group)
 
 Bases: [`SimplifiedAlbumObject`](#sung.pydantic_models.SimplifiedAlbumObject)
 
@@ -164,7 +164,7 @@ Bases: [`SimplifiedAlbumObject`](#sung.pydantic_models.SimplifiedAlbumObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ArtistObject(, external_urls=None, followers=None, genres=None, href=None, id=None, images=None, name=None, popularity=None, type=None, uri=None)
+### *class* sung.pydantic_models.ArtistObject(`*`, external_urls=None, followers=None, genres=None, href=None, id=None, images=None, name=None, popularity=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -172,7 +172,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AudioAnalysisObject(, meta=None, track=None, bars=None, beats=None, sections=None, segments=None, tatums=None)
+### *class* sung.pydantic_models.AudioAnalysisObject(`*`, meta=None, track=None, bars=None, beats=None, sections=None, segments=None, tatums=None)
 
 Bases: `BaseModel`
 
@@ -180,7 +180,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AudioFeaturesObject(, acousticness=None, analysis_url=None, danceability=None, duration_ms=None, energy=None, id=None, instrumentalness=None, key=None, liveness=None, loudness=None, mode=None, speechiness=None, tempo=None, time_signature=None, track_href=None, type=None, uri=None, valence=None)
+### *class* sung.pydantic_models.AudioFeaturesObject(`*`, acousticness=None, analysis_url=None, danceability=None, duration_ms=None, energy=None, id=None, instrumentalness=None, key=None, liveness=None, loudness=None, mode=None, speechiness=None, tempo=None, time_signature=None, track_href=None, type=None, uri=None, valence=None)
 
 Bases: `BaseModel`
 
@@ -188,7 +188,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AudiobookBase(, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters)
+### *class* sung.pydantic_models.AudiobookBase(`*`, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters)
 
 Bases: `BaseModel`
 
@@ -196,7 +196,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AudiobookObject(, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters, chapters)
+### *class* sung.pydantic_models.AudiobookObject(`*`, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters, chapters)
 
 Bases: [`AudiobookBase`](#sung.pydantic_models.AudiobookBase)
 
@@ -204,7 +204,7 @@ Bases: [`AudiobookBase`](#sung.pydantic_models.AudiobookBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.AuthorObject(, name=None)
+### *class* sung.pydantic_models.AuthorObject(`*`, name=None)
 
 Bases: `BaseModel`
 
@@ -212,7 +212,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CategoryObject(, href, icons, id, name)
+### *class* sung.pydantic_models.CategoryObject(`*`, href, icons, id, name)
 
 Bases: `BaseModel`
 
@@ -220,7 +220,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ChapterBase(, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
+### *class* sung.pydantic_models.ChapterBase(`*`, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
 
 Bases: `BaseModel`
 
@@ -228,7 +228,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ChapterObject(, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None, audiobook)
+### *class* sung.pydantic_models.ChapterObject(`*`, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None, audiobook)
 
 Bases: [`ChapterBase`](#sung.pydantic_models.ChapterBase)
 
@@ -236,7 +236,7 @@ Bases: [`ChapterBase`](#sung.pydantic_models.ChapterBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ChapterRestrictionObject(, reason=None)
+### *class* sung.pydantic_models.ChapterRestrictionObject(`*`, reason=None)
 
 Bases: `BaseModel`
 
@@ -244,7 +244,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ContextObject(, type=None, href=None, external_urls=None, uri=None)
+### *class* sung.pydantic_models.ContextObject(`*`, type=None, href=None, external_urls=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -252,7 +252,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CopyrightObject(, text=None, type=None)
+### *class* sung.pydantic_models.CopyrightObject(`*`, text=None, type=None)
 
 Bases: `BaseModel`
 
@@ -260,7 +260,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CurrentlyPlayingContextObject(, device=None, repeat_state=None, shuffle_state=None, context=None, timestamp=None, progress_ms=None, is_playing=None, item=None, currently_playing_type=None, actions=None)
+### *class* sung.pydantic_models.CurrentlyPlayingContextObject(`*`, device=None, repeat_state=None, shuffle_state=None, context=None, timestamp=None, progress_ms=None, is_playing=None, item=None, currently_playing_type=None, actions=None)
 
 Bases: `BaseModel`
 
@@ -268,7 +268,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CurrentlyPlayingObject(, context=None, timestamp=None, progress_ms=None, is_playing=None, item=None, currently_playing_type=None, actions=None)
+### *class* sung.pydantic_models.CurrentlyPlayingObject(`*`, context=None, timestamp=None, progress_ms=None, is_playing=None, item=None, currently_playing_type=None, actions=None)
 
 Bases: `BaseModel`
 
@@ -276,7 +276,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CursorObject(, after=None, before=None)
+### *class* sung.pydantic_models.CursorObject(`*`, after=None, before=None)
 
 Bases: `BaseModel`
 
@@ -284,7 +284,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CursorPagingObject(, href=None, limit=None, next=None, cursors=None, total=None)
+### *class* sung.pydantic_models.CursorPagingObject(`*`, href=None, limit=None, next=None, cursors=None, total=None)
 
 Bases: `BaseModel`
 
@@ -292,7 +292,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CursorPagingPlayHistoryObject(, href=None, limit=None, next=None, cursors=None, total=None, items=None)
+### *class* sung.pydantic_models.CursorPagingPlayHistoryObject(`*`, href=None, limit=None, next=None, cursors=None, total=None, items=None)
 
 Bases: [`CursorPagingObject`](#sung.pydantic_models.CursorPagingObject)
 
@@ -300,7 +300,7 @@ Bases: [`CursorPagingObject`](#sung.pydantic_models.CursorPagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.CursorPagingSimplifiedArtistObject(, href=None, limit=None, next=None, cursors=None, total=None, items=None)
+### *class* sung.pydantic_models.CursorPagingSimplifiedArtistObject(`*`, href=None, limit=None, next=None, cursors=None, total=None, items=None)
 
 Bases: [`CursorPagingObject`](#sung.pydantic_models.CursorPagingObject)
 
@@ -308,7 +308,7 @@ Bases: [`CursorPagingObject`](#sung.pydantic_models.CursorPagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.DeviceObject(, id=None, is_active=None, is_private_session=None, is_restricted=None, name=None, type=None, volume_percent=None, supports_volume=None)
+### *class* sung.pydantic_models.DeviceObject(`*`, id=None, is_active=None, is_private_session=None, is_restricted=None, name=None, type=None, volume_percent=None, supports_volume=None)
 
 Bases: `BaseModel`
 
@@ -316,7 +316,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.DisallowsObject(, interrupting_playback=None, pausing=None, resuming=None, seeking=None, skipping_next=None, skipping_prev=None, toggling_repeat_context=None, toggling_shuffle=None, toggling_repeat_track=None, transferring_playback=None)
+### *class* sung.pydantic_models.DisallowsObject(`*`, interrupting_playback=None, pausing=None, resuming=None, seeking=None, skipping_next=None, skipping_prev=None, toggling_repeat_context=None, toggling_shuffle=None, toggling_repeat_track=None, transferring_playback=None)
 
 Bases: `BaseModel`
 
@@ -324,7 +324,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.EpisodeBase(, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
+### *class* sung.pydantic_models.EpisodeBase(`*`, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
 
 Bases: `BaseModel`
 
@@ -332,7 +332,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.EpisodeObject(, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None, show)
+### *class* sung.pydantic_models.EpisodeObject(`*`, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None, show)
 
 Bases: [`EpisodeBase`](#sung.pydantic_models.EpisodeBase)
 
@@ -340,7 +340,7 @@ Bases: [`EpisodeBase`](#sung.pydantic_models.EpisodeBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.EpisodeRestrictionObject(, reason=None)
+### *class* sung.pydantic_models.EpisodeRestrictionObject(`*`, reason=None)
 
 Bases: `BaseModel`
 
@@ -348,7 +348,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ErrorObject(, status, message)
+### *class* sung.pydantic_models.ErrorObject(`*`, status, message)
 
 Bases: `BaseModel`
 
@@ -356,7 +356,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ExplicitContentSettingsObject(, filter_enabled=None, filter_locked=None)
+### *class* sung.pydantic_models.ExplicitContentSettingsObject(`*`, filter_enabled=None, filter_locked=None)
 
 Bases: `BaseModel`
 
@@ -364,7 +364,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ExternalIdObject(, isrc=None, ean=None, upc=None)
+### *class* sung.pydantic_models.ExternalIdObject(`*`, isrc=None, ean=None, upc=None)
 
 Bases: `BaseModel`
 
@@ -372,7 +372,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ExternalUrlObject(, spotify=None)
+### *class* sung.pydantic_models.ExternalUrlObject(`*`, spotify=None)
 
 Bases: `BaseModel`
 
@@ -380,7 +380,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.FollowersObject(, href=None, total=None)
+### *class* sung.pydantic_models.FollowersObject(`*`, href=None, total=None)
 
 Bases: `BaseModel`
 
@@ -388,7 +388,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ImageObject(, url, height, width)
+### *class* sung.pydantic_models.ImageObject(`*`, url, height, width)
 
 Bases: `BaseModel`
 
@@ -404,7 +404,7 @@ Bases: `RootModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.LinkedTrackObject(, external_urls=None, href=None, id=None, type=None, uri=None)
+### *class* sung.pydantic_models.LinkedTrackObject(`*`, external_urls=None, href=None, id=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -420,7 +420,7 @@ Bases: `RootModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.Meta(, analyzer_version=None, platform=None, detailed_status=None, status_code=None, timestamp=None, analysis_time=None, input_process=None)
+### *class* sung.pydantic_models.Meta(`*`, analyzer_version=None, platform=None, detailed_status=None, status_code=None, timestamp=None, analysis_time=None, input_process=None)
 
 Bases: `BaseModel`
 
@@ -440,7 +440,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
-### *class* sung.pydantic_models.NarratorObject(, name=None)
+### *class* sung.pydantic_models.NarratorObject(`*`, name=None)
 
 Bases: `BaseModel`
 
@@ -448,7 +448,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingArtistDiscographyAlbumObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingArtistDiscographyAlbumObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -456,7 +456,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingArtistObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingArtistObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -464,7 +464,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingFeaturedPlaylistObject(, message=None, playlists=None)
+### *class* sung.pydantic_models.PagingFeaturedPlaylistObject(`*`, message=None, playlists=None)
 
 Bases: `BaseModel`
 
@@ -472,7 +472,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingObject(, href, limit, next, offset, previous, total)
+### *class* sung.pydantic_models.PagingObject(`*`, href, limit, next, offset, previous, total)
 
 Bases: `BaseModel`
 
@@ -480,7 +480,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingPlaylistObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingPlaylistObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -488,7 +488,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingPlaylistTrackObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingPlaylistTrackObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -496,7 +496,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSavedAlbumObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSavedAlbumObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -504,7 +504,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSavedAudiobookObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSavedAudiobookObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -512,7 +512,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSavedEpisodeObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSavedEpisodeObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -520,7 +520,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSavedShowObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSavedShowObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -528,7 +528,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSavedTrackObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSavedTrackObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -536,7 +536,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedAlbumObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedAlbumObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -544,7 +544,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedAudiobookObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedAudiobookObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -552,7 +552,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedChapterObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedChapterObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -560,7 +560,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedEpisodeObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedEpisodeObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -568,7 +568,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedShowObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedShowObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -576,7 +576,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingSimplifiedTrackObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingSimplifiedTrackObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -584,7 +584,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PagingTrackObject(, href, limit, next, offset, previous, total, items=None)
+### *class* sung.pydantic_models.PagingTrackObject(`*`, href, limit, next, offset, previous, total, items=None)
 
 Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
@@ -592,7 +592,7 @@ Bases: [`PagingObject`](#sung.pydantic_models.PagingObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlayHistoryObject(, track=None, played_at=None, context=None)
+### *class* sung.pydantic_models.PlayHistoryObject(`*`, track=None, played_at=None, context=None)
 
 Bases: `BaseModel`
 
@@ -600,7 +600,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlaylistObject(, collaborative=None, description=None, external_urls=None, followers=None, href=None, id=None, images=None, name=None, owner=None, public=None, snapshot_id=None, tracks=None, type=None, uri=None)
+### *class* sung.pydantic_models.PlaylistObject(`*`, collaborative=None, description=None, external_urls=None, followers=None, href=None, id=None, images=None, name=None, owner=None, public=None, snapshot_id=None, tracks=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -608,7 +608,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlaylistOwnerObject(, external_urls=None, followers=None, href=None, id=None, type=None, uri=None, display_name=None)
+### *class* sung.pydantic_models.PlaylistOwnerObject(`*`, external_urls=None, followers=None, href=None, id=None, type=None, uri=None, display_name=None)
 
 Bases: [`PlaylistUserObject`](#sung.pydantic_models.PlaylistUserObject)
 
@@ -616,7 +616,7 @@ Bases: [`PlaylistUserObject`](#sung.pydantic_models.PlaylistUserObject)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlaylistTrackObject(, added_at=None, added_by=None, is_local=None, track=None)
+### *class* sung.pydantic_models.PlaylistTrackObject(`*`, added_at=None, added_by=None, is_local=None, track=None)
 
 Bases: `BaseModel`
 
@@ -624,7 +624,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlaylistTracksRefObject(, href=None, total=None)
+### *class* sung.pydantic_models.PlaylistTracksRefObject(`*`, href=None, total=None)
 
 Bases: `BaseModel`
 
@@ -632,7 +632,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PlaylistUserObject(, external_urls=None, followers=None, href=None, id=None, type=None, uri=None)
+### *class* sung.pydantic_models.PlaylistUserObject(`*`, external_urls=None, followers=None, href=None, id=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -640,7 +640,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PrivateUserObject(, country=None, display_name=None, email=None, explicit_content=None, external_urls=None, followers=None, href=None, id=None, images=None, product=None, type=None, uri=None)
+### *class* sung.pydantic_models.PrivateUserObject(`*`, country=None, display_name=None, email=None, explicit_content=None, external_urls=None, followers=None, href=None, id=None, images=None, product=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -648,7 +648,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.PublicUserObject(, display_name=None, external_urls=None, followers=None, href=None, id=None, images=None, type=None, uri=None)
+### *class* sung.pydantic_models.PublicUserObject(`*`, display_name=None, external_urls=None, followers=None, href=None, id=None, images=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -664,7 +664,7 @@ Bases: `RootModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.QueueObject(, currently_playing=None, queue=None)
+### *class* sung.pydantic_models.QueueObject(`*`, currently_playing=None, queue=None)
 
 Bases: `BaseModel`
 
@@ -676,7 +676,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
-### *class* sung.pydantic_models.RecommendationSeedObject(, afterFilteringSize=None, afterRelinkingSize=None, href=None, id=None, initialPoolSize=None, type=None)
+### *class* sung.pydantic_models.RecommendationSeedObject(`*`, afterFilteringSize=None, afterRelinkingSize=None, href=None, id=None, initialPoolSize=None, type=None)
 
 Bases: `BaseModel`
 
@@ -684,7 +684,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.RecommendationsObject(, seeds, tracks)
+### *class* sung.pydantic_models.RecommendationsObject(`*`, seeds, tracks)
 
 Bases: `BaseModel`
 
@@ -696,7 +696,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
-### *class* sung.pydantic_models.ResumePointObject(, fully_played=None, resume_position_ms=None)
+### *class* sung.pydantic_models.ResumePointObject(`*`, fully_played=None, resume_position_ms=None)
 
 Bases: `BaseModel`
 
@@ -704,7 +704,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SavedAlbumObject(, added_at=None, album=None)
+### *class* sung.pydantic_models.SavedAlbumObject(`*`, added_at=None, album=None)
 
 Bases: `BaseModel`
 
@@ -712,7 +712,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SavedAudiobookObject(, added_at=None, audiobook=None)
+### *class* sung.pydantic_models.SavedAudiobookObject(`*`, added_at=None, audiobook=None)
 
 Bases: `BaseModel`
 
@@ -720,7 +720,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SavedEpisodeObject(, added_at=None, episode=None)
+### *class* sung.pydantic_models.SavedEpisodeObject(`*`, added_at=None, episode=None)
 
 Bases: `BaseModel`
 
@@ -728,7 +728,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SavedShowObject(, added_at=None, show=None)
+### *class* sung.pydantic_models.SavedShowObject(`*`, added_at=None, show=None)
 
 Bases: `BaseModel`
 
@@ -736,7 +736,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SavedTrackObject(, added_at=None, track=None)
+### *class* sung.pydantic_models.SavedTrackObject(`*`, added_at=None, track=None)
 
 Bases: `BaseModel`
 
@@ -744,7 +744,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SectionObject(, start=None, duration=None, confidence=None, loudness=None, tempo=None, tempo_confidence=None, key=None, key_confidence=None, mode=None, mode_confidence=None, time_signature=None, time_signature_confidence=None)
+### *class* sung.pydantic_models.SectionObject(`*`, start=None, duration=None, confidence=None, loudness=None, tempo=None, tempo_confidence=None, key=None, key_confidence=None, mode=None, mode_confidence=None, time_signature=None, time_signature_confidence=None)
 
 Bases: `BaseModel`
 
@@ -752,7 +752,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SegmentObject(, start=None, duration=None, confidence=None, loudness_start=None, loudness_max=None, loudness_max_time=None, loudness_end=None, pitches=None, timbre=None)
+### *class* sung.pydantic_models.SegmentObject(`*`, start=None, duration=None, confidence=None, loudness_start=None, loudness_max=None, loudness_max_time=None, loudness_end=None, pitches=None, timbre=None)
 
 Bases: `BaseModel`
 
@@ -760,7 +760,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ShowBase(, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes)
+### *class* sung.pydantic_models.ShowBase(`*`, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes)
 
 Bases: `BaseModel`
 
@@ -768,7 +768,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.ShowObject(, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes, episodes)
+### *class* sung.pydantic_models.ShowObject(`*`, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes, episodes)
 
 Bases: [`ShowBase`](#sung.pydantic_models.ShowBase)
 
@@ -776,7 +776,7 @@ Bases: [`ShowBase`](#sung.pydantic_models.ShowBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedAlbumObject(, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists)
+### *class* sung.pydantic_models.SimplifiedAlbumObject(`*`, album_type, total_tracks, available_markets, external_urls, href, id, images, name, release_date, release_date_precision, restrictions=None, type, uri, artists)
 
 Bases: [`AlbumBase`](#sung.pydantic_models.AlbumBase)
 
@@ -784,7 +784,7 @@ Bases: [`AlbumBase`](#sung.pydantic_models.AlbumBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedArtistObject(, external_urls=None, href=None, id=None, name=None, type=None, uri=None)
+### *class* sung.pydantic_models.SimplifiedArtistObject(`*`, external_urls=None, href=None, id=None, name=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -792,7 +792,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedAudiobookObject(, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters)
+### *class* sung.pydantic_models.SimplifiedAudiobookObject(`*`, authors, available_markets, copyrights, description, html_description, edition=None, explicit, external_urls, href, id, images, languages, media_type, name, narrators, publisher, type, uri, total_chapters)
 
 Bases: [`AudiobookBase`](#sung.pydantic_models.AudiobookBase)
 
@@ -800,7 +800,7 @@ Bases: [`AudiobookBase`](#sung.pydantic_models.AudiobookBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedChapterObject(, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
+### *class* sung.pydantic_models.SimplifiedChapterObject(`*`, audio_preview_url, available_markets=None, chapter_number, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_playable, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
 
 Bases: [`ChapterBase`](#sung.pydantic_models.ChapterBase)
 
@@ -808,7 +808,7 @@ Bases: [`ChapterBase`](#sung.pydantic_models.ChapterBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedEpisodeObject(, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
+### *class* sung.pydantic_models.SimplifiedEpisodeObject(`*`, audio_preview_url, description, html_description, duration_ms, explicit, external_urls, href, id, images, is_externally_hosted, is_playable, language=None, languages, name, release_date, release_date_precision, resume_point=None, type, uri, restrictions=None)
 
 Bases: [`EpisodeBase`](#sung.pydantic_models.EpisodeBase)
 
@@ -816,7 +816,7 @@ Bases: [`EpisodeBase`](#sung.pydantic_models.EpisodeBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedPlaylistObject(, collaborative=None, description=None, external_urls=None, href=None, id=None, images=None, name=None, owner=None, public=None, snapshot_id=None, tracks=None, type=None, uri=None)
+### *class* sung.pydantic_models.SimplifiedPlaylistObject(`*`, collaborative=None, description=None, external_urls=None, href=None, id=None, images=None, name=None, owner=None, public=None, snapshot_id=None, tracks=None, type=None, uri=None)
 
 Bases: `BaseModel`
 
@@ -824,7 +824,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedShowObject(, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes)
+### *class* sung.pydantic_models.SimplifiedShowObject(`*`, available_markets, copyrights, description, html_description, explicit, external_urls, href, id, images, is_externally_hosted, languages, media_type, name, publisher, type, uri, total_episodes)
 
 Bases: [`ShowBase`](#sung.pydantic_models.ShowBase)
 
@@ -832,7 +832,7 @@ Bases: [`ShowBase`](#sung.pydantic_models.ShowBase)
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.SimplifiedTrackObject(, artists=None, available_markets=None, disc_number=None, duration_ms=None, explicit=None, external_urls=None, href=None, id=None, is_playable=None, linked_from=None, restrictions=None, name=None, preview_url=None, track_number=None, type=None, uri=None, is_local=None)
+### *class* sung.pydantic_models.SimplifiedTrackObject(`*`, artists=None, available_markets=None, disc_number=None, duration_ms=None, explicit=None, external_urls=None, href=None, id=None, is_playable=None, linked_from=None, restrictions=None, name=None, preview_url=None, track_number=None, type=None, uri=None, is_local=None)
 
 Bases: `BaseModel`
 
@@ -848,7 +848,7 @@ Bases: `RootModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.TimeIntervalObject(, start=None, duration=None, confidence=None)
+### *class* sung.pydantic_models.TimeIntervalObject(`*`, start=None, duration=None, confidence=None)
 
 Bases: `BaseModel`
 
@@ -864,7 +864,7 @@ Bases: `RootModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.Track(, num_samples=None, duration=None, sample_md5=None, offset_seconds=None, window_seconds=None, analysis_sample_rate=None, analysis_channels=None, end_of_fade_in=None, start_of_fade_out=None, loudness=None, tempo=None, tempo_confidence=None, time_signature=None, time_signature_confidence=None, key=None, key_confidence=None, mode=None, mode_confidence=None, codestring=None, code_version=None, echoprintstring=None, echoprint_version=None, synchstring=None, synch_version=None, rhythmstring=None, rhythm_version=None)
+### *class* sung.pydantic_models.Track(`*`, num_samples=None, duration=None, sample_md5=None, offset_seconds=None, window_seconds=None, analysis_sample_rate=None, analysis_channels=None, end_of_fade_in=None, start_of_fade_out=None, loudness=None, tempo=None, tempo_confidence=None, time_signature=None, time_signature_confidence=None, key=None, key_confidence=None, mode=None, mode_confidence=None, codestring=None, code_version=None, echoprintstring=None, echoprint_version=None, synchstring=None, synch_version=None, rhythmstring=None, rhythm_version=None)
 
 Bases: `BaseModel`
 
@@ -872,7 +872,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.TrackObject(, album=None, artists=None, available_markets=None, disc_number=None, duration_ms=None, explicit=None, external_ids=None, external_urls=None, href=None, id=None, is_playable=None, linked_from=None, restrictions=None, name=None, popularity=None, preview_url=None, track_number=None, type, uri=None, is_local=None)
+### *class* sung.pydantic_models.TrackObject(`*`, album=None, artists=None, available_markets=None, disc_number=None, duration_ms=None, explicit=None, external_ids=None, external_urls=None, href=None, id=None, is_playable=None, linked_from=None, restrictions=None, name=None, popularity=None, preview_url=None, track_number=None, type, uri=None, is_local=None)
 
 Bases: `BaseModel`
 
@@ -880,7 +880,7 @@ Bases: `BaseModel`
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* sung.pydantic_models.TrackRestrictionObject(, reason=None)
+### *class* sung.pydantic_models.TrackRestrictionObject(`*`, reason=None)
 
 Bases: `BaseModel`
 

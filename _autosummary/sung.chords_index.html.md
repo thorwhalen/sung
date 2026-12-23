@@ -85,7 +85,7 @@ song id, artist, title, chart (chords over lyrics), language, popularity.
 
 The index’s file name; it lives beside the corpus zip by convention.
 
-### sung.chords_index.build_chords_index(path, , rows=None, batch_size=5000)
+### sung.chords_index.build_chords_index(path, `*`, rows=None, batch_size=5000)
 
 Write the index to `path`; return its song count, size and build time.
 
@@ -105,7 +105,7 @@ A read-only connection to the index, closed on exit of a `with` block.
 One connection per call is safe across threads. Raises `FileNotFoundError`
 when there is no index at `path`.
 
-### sung.chords_index.corpus_rows(, zip_path=None)
+### sung.chords_index.corpus_rows(`*`, zip_path=None)
 
 The corpus’s rows, loaded through pandas (see `get_lyrics_and_chords_dataset`).
 

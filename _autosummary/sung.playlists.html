@@ -333,6 +333,8 @@ ranked candidate list, which the CLI uses to surface ambiguous matches.</p>
 <span class="go">('Clocks', 'Coldplay')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">parse_song_descriptor</span><span class="p">(</span><span class="s2">"Clocks by Coldplay"</span><span class="p">)</span>
 <span class="go">('Clocks', 'Coldplay')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_song_descriptor</span><span class="p">(</span><span class="s2">"Stand by Me by Ben E. King"</span><span class="p">)</span>
+<span class="go">('Stand by Me', 'Ben E. King')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">parse_song_descriptor</span><span class="p">((</span><span class="s2">"Believer"</span><span class="p">,</span> <span class="s2">"Imagine Dragons"</span><span class="p">))</span>
 <span class="go">('Believer', 'Imagine Dragons')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">parse_song_descriptor</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Fix You"</span><span class="p">,</span> <span class="s2">"artist"</span><span class="p">:</span> <span class="s2">"Coldplay"</span><span class="p">})</span>
@@ -369,6 +371,9 @@ descriptors that could not be resolved.</p>
 <p>Returns a <a class="reference internal" href="#sung.playlists.SongMatch" title="sung.playlists.SongMatch"><code class="xref py py-class docutils literal notranslate"><span class="pre">SongMatch</span></code></a> with the best candidate selected. The match
 is flagged <code class="docutils literal notranslate"><span class="pre">ambiguous</span></code> when the top two candidates score within
 <code class="docutils literal notranslate"><span class="pre">ambiguous_score_gap</span></code> of each other (callers may want to confirm).</p>
+<p>A string such as <code class="docutils literal notranslate"><span class="pre">&quot;Stand</span> <span class="pre">by</span> <span class="pre">Me&quot;</span></code> can be a title and an artist or a title alone. It
+is read as a title and an artist first; when that finds no such song by that artist,
+the whole text is searched as a title, and kept if a track has that title.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#sung.playlists.SongMatch" title="sung.playlists.SongMatch"><code class="xref py py-class docutils literal notranslate"><span class="pre">SongMatch</span></code></a></span></p>
@@ -457,7 +462,7 @@ is flagged <code class="docutils literal notranslate"><span class="pre">ambiguou
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=995b0831"></script>
+</div><script src="../_static/documentation_options.js?v=301b7c57"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

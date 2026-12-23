@@ -34,18 +34,18 @@ This module is foundational for building higher-level operations within the sung
 
 | [`Playlist`](#sung.base.Playlist)(playlist_id, \*[, client])       | A Spotify playlist with mutable mapping interface.                         |
 |--------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
-| [`PlaylistReader`](#sung.base.PlaylistReader)(playlist_id, \*[, client]) | Read-only access to a Spotify playlist.                                    |
+| [`PlaylistReader`](#sung.base.PlaylistReader)(playlist_id, \*[, client]) | Read-only access to a Spotify playlist, given its id, url, uri or href.    |
 | `SpotifyDacc`([client])                                                                    |                                                                            |
 | [`Tracks`](#sung.base.Tracks)(tracks, \*[, client])              | A collection of Spotify tracks represented by track IDs or track metadata. |
 | [`TracksBase`](#sung.base.TracksBase)(tracks, \*[, client])          | Base class representing a collection of Spotify tracks.                    |
 
-### *class* sung.base.Playlist(playlist_id, , client=None)
+### *class* sung.base.Playlist(playlist_id, `*`, client=None)
 
 Bases: [`PlaylistReader`](#sung.base.PlaylistReader), [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
 A Spotify playlist with mutable mapping interface.
 
-#### *classmethod* create_from_track_list(track_list=(), playlist_name='New Playlist', public=True, , client=None, user_id=None)
+#### *classmethod* create_from_track_list(track_list=(), playlist_name='New Playlist', public=True, `*`, client=None, user_id=None)
 
 Create a new playlist from a list of track IDs.
 
@@ -58,19 +58,19 @@ Create a new playlist from a list of track IDs.
 * **Return type:**
   [`Playlist`](#sung.base.Playlist)
 
-### *class* sung.base.PlaylistReader(playlist_id, , client=None)
+### *class* sung.base.PlaylistReader(playlist_id, `*`, client=None)
 
 Bases: [`Tracks`](#sung.base.Tracks), [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-Read-only access to a Spotify playlist.
+Read-only access to a Spotify playlist, given its id, url, uri or href.
 
-### *class* sung.base.Tracks(tracks, , client=None)
+### *class* sung.base.Tracks(tracks, `*`, client=None)
 
 Bases: [`TracksBase`](#sung.base.TracksBase)
 
 A collection of Spotify tracks represented by track IDs or track metadata.
 
-### *class* sung.base.TracksBase(tracks, , client=None)
+### *class* sung.base.TracksBase(tracks, `*`, client=None)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
@@ -85,7 +85,7 @@ request (403) — a known restriction for apps registered after the
 Nov 2024 Web API deprecation. Callers should treat audio features as
 best-effort and fall back to metadata-only paths when empty.
 
-#### dataframe(key=slice(None, None, None), , front_columns=('name', 'artists_names', 'duration_ms', 'popularity', 'explicit', 'album_name', 'album_release_date', 'album_release_year', 'added_at_date', 'url', 'artist_list', 'first_artist', 'first_letter', 'id'), back_columns=('type', 'episode', 'track', 'album', 'disc_number', 'track_number', 'artists', 'preview_url', 'uri', 'href', 'available_markets', 'external_ids', 'external_urls'))
+#### dataframe(key=slice(None, None, None), `*`, front_columns=('name', 'artists_names', 'duration_ms', 'popularity', 'explicit', 'album_name', 'album_release_date', 'album_release_year', 'added_at_date', 'url', 'artist_list', 'first_artist', 'first_letter', 'id'), back_columns=('type', 'episode', 'track', 'album', 'disc_number', 'track_number', 'artists', 'preview_url', 'uri', 'href', 'available_markets', 'external_ids', 'external_urls'))
 
 Get tracks metadata for given key(s), as a pandas DataFrame.
 
@@ -94,7 +94,7 @@ By default, will return all tracks in the collection.
 * **Return type:**
   `DataFrame`
 
-#### meta_dataframe(key=slice(None, None, None), , front_columns=('name', 'artists_names', 'duration_ms', 'popularity', 'explicit', 'album_name', 'album_release_date', 'album_release_year', 'added_at_date', 'url', 'artist_list', 'first_artist', 'first_letter', 'id'), back_columns=('type', 'episode', 'track', 'album', 'disc_number', 'track_number', 'artists', 'preview_url', 'uri', 'href', 'available_markets', 'external_ids', 'external_urls'))
+#### meta_dataframe(key=slice(None, None, None), `*`, front_columns=('name', 'artists_names', 'duration_ms', 'popularity', 'explicit', 'album_name', 'album_release_date', 'album_release_year', 'added_at_date', 'url', 'artist_list', 'first_artist', 'first_letter', 'id'), back_columns=('type', 'episode', 'track', 'album', 'disc_number', 'track_number', 'artists', 'preview_url', 'uri', 'href', 'available_markets', 'external_ids', 'external_urls'))
 
 Get tracks metadata for given key(s), as a pandas DataFrame.
 

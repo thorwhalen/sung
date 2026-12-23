@@ -152,19 +152,19 @@ Name: name_and_first_artist, dtype: object
 
 | [`Tracks`](#sung.Tracks)(tracks, \*[, client])                  | A collection of Spotify tracks represented by track IDs or track metadata.   |
 |------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| [`PlaylistReader`](#sung.PlaylistReader)(playlist_id, \*[, client])     | Read-only access to a Spotify playlist.                                      |
+| [`PlaylistReader`](#sung.PlaylistReader)(playlist_id, \*[, client])     | Read-only access to a Spotify playlist, given its id, url, uri or href.      |
 | [`Playlist`](#sung.Playlist)(playlist_id, \*[, client])           | A Spotify playlist with mutable mapping interface.                           |
 | `SpotifyDacc`([client])                                                                        |                                                                              |
 | `TracksAnalysis`(playlist)                                                                     |                                                                              |
 | [`SongMatch`](#sung.SongMatch)(descriptor, query_name, ...[, ...]) | Result of resolving a single song descriptor.                                |
 
-### *class* sung.Playlist(playlist_id, , client=None)
+### *class* sung.Playlist(playlist_id, `*`, client=None)
 
 Bases: [`PlaylistReader`](sung.base.html.md#sung.base.PlaylistReader), [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
 A Spotify playlist with mutable mapping interface.
 
-#### *classmethod* create_from_track_list(track_list=(), playlist_name='New Playlist', public=True, , client=None, user_id=None)
+#### *classmethod* create_from_track_list(track_list=(), playlist_name='New Playlist', public=True, `*`, client=None, user_id=None)
 
 Create a new playlist from a list of track IDs.
 
@@ -177,11 +177,11 @@ Create a new playlist from a list of track IDs.
 * **Return type:**
   [`Playlist`](sung.base.html.md#sung.base.Playlist)
 
-### *class* sung.PlaylistReader(playlist_id, , client=None)
+### *class* sung.PlaylistReader(playlist_id, `*`, client=None)
 
 Bases: [`Tracks`](sung.base.html.md#sung.base.Tracks), [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-Read-only access to a Spotify playlist.
+Read-only access to a Spotify playlist, given its id, url, uri or href.
 
 ### *class* sung.SongMatch(descriptor, query_name, query_artist, track_id, track_name, artist_names=list(), album_name=None, popularity=None, score=0.0, candidates=list(), ambiguous=False, not_found=False)
 
@@ -189,13 +189,13 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Result of resolving a single song descriptor.
 
-### *class* sung.Tracks(tracks, , client=None)
+### *class* sung.Tracks(tracks, `*`, client=None)
 
 Bases: [`TracksBase`](sung.base.html.md#sung.base.TracksBase)
 
 A collection of Spotify tracks represented by track IDs or track metadata.
 
-### sung.cast_track_key(track_key, target_kind='uri', , src_kind=None)
+### sung.cast_track_key(track_key, target_kind='uri', `*`, src_kind=None)
 
 Convert a Spotify track key between different formats.
 
@@ -221,6 +221,13 @@ Convert a Spotify track key between different formats.
 'https://api.spotify.com/v1/tracks/4iV5W9uYEdYUVa79Axb7Rh'
 >>> cast_track_key("4iV5W9uYEdYUVa79Axb7Rh", "uri")
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
+```
+
+The query string of a link copied from Spotify is dropped:
+
+```pycon
+>>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
 ### sung.ensure_playlist_id(playlist_spec)
@@ -252,7 +259,7 @@ Ensure that a playlist ID is in the correct format.
 '37i9dQZF1DXcBWIGoYBM5M'
 ```
 
-### sung.ensure_track_id(track_key, , target_kind='id', src_kind=None)
+### sung.ensure_track_id(track_key, `*`, target_kind='id', src_kind=None)
 
 Convert a Spotify track key between different formats.
 
@@ -280,7 +287,14 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-### sung.extract_extra_metadata(target, , spec={'album_images': Coalesce('album.images', default=None), 'album_name': Coalesce('album.name', default=None), 'album_release_date': Coalesce('album.release_date', default=None), 'album_total_tracks': Coalesce('album.total_tracks', default=None), 'artist_list': Coalesce('artists.\*.name', default=None), 'first_artist': Coalesce('artists.0.name', default=None), 'url': Coalesce('external_urls.spotify', default=None)}, \*\*kwargs)
+The query string of a link copied from Spotify is dropped:
+
+```pycon
+>>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+```
+
+### sung.extract_extra_metadata(target, `*`, spec={'album_images': Coalesce('album.images', default=None), 'album_name': Coalesce('album.name', default=None), 'album_release_date': Coalesce('album.release_date', default=None), 'album_total_tracks': Coalesce('album.total_tracks', default=None), 'artist_list': Coalesce('artists.\*.name', default=None), 'first_artist': Coalesce('artists.0.name', default=None), 'url': Coalesce('external_urls.spotify', default=None)}, \*\*kwargs)
 
 Access or construct a value from a given *target* based on the
 specification declared by *spec*.
@@ -359,7 +373,7 @@ be ignored.
 It’s a small API with big functionality, and glom’s power is
 only surpassed by its intuitiveness. Give it a whirl!
 
-### sung.get_spotify_client(client=None, , ensure_scope='', scope='', auth=None, requests_session=True, client_credentials_manager=None, oauth_manager=None, auth_manager=None, proxies=None, requests_timeout=5, status_forcelist=None, retries=3, status_retries=3, backoff_factor=0.3, language=None, client_id=None, client_secret=None, redirect_uri=None, state=None, cache_path=None, username=None, show_dialog=False, open_browser=True, cache_handler=None)
+### sung.get_spotify_client(client=None, `*`, ensure_scope='', scope='', auth=None, requests_session=True, client_credentials_manager=None, oauth_manager=None, auth_manager=None, proxies=None, requests_timeout=5, status_forcelist=None, retries=3, status_retries=3, backoff_factor=0.3, language=None, client_id=None, client_secret=None, redirect_uri=None, state=None, cache_path=None, username=None, show_dialog=False, open_browser=True, cache_handler=None)
 
 Get a Spotify client.
 
@@ -403,6 +417,8 @@ Accepts:
 ('Clocks', 'Coldplay')
 >>> parse_song_descriptor("Clocks by Coldplay")
 ('Clocks', 'Coldplay')
+>>> parse_song_descriptor("Stand by Me by Ben E. King")
+('Stand by Me', 'Ben E. King')
 >>> parse_song_descriptor(("Believer", "Imagine Dragons"))
 ('Believer', 'Imagine Dragons')
 >>> parse_song_descriptor({"name": "Fix You", "artist": "Coldplay"})
@@ -412,7 +428,7 @@ Accepts:
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### sung.playlist_from_songs(descriptors, playlist_name='New Playlist', , public=True, market=None, search_limit=10, skip_missing=True, client=None)
+### sung.playlist_from_songs(descriptors, playlist_name='New Playlist', `*`, public=True, market=None, search_limit=10, skip_missing=True, client=None)
 
 Search for each song, then create a playlist with the resolved tracks.
 
@@ -457,7 +473,7 @@ Aggregator: render to ‘pdf’ or ‘text’.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None) | [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### sung.resolve_song(descriptor, , market=None, search_limit=10, ambiguous_score_gap=10.0, client=None)
+### sung.resolve_song(descriptor, `*`, market=None, search_limit=10, ambiguous_score_gap=10.0, client=None)
 
 Resolve one song descriptor to a Spotify track via search + ranking.
 
@@ -465,17 +481,21 @@ Returns a [`SongMatch`](#sung.SongMatch) with the best candidate selected. The m
 is flagged `ambiguous` when the top two candidates score within
 `ambiguous_score_gap` of each other (callers may want to confirm).
 
+A string such as `"Stand by Me"` can be a title and an artist or a title alone. It
+is read as a title and an artist first; when that finds no such song by that artist,
+the whole text is searched as a title, and kept if a track has that title.
+
 * **Return type:**
   [`SongMatch`](sung.playlists.html.md#sung.playlists.SongMatch)
 
-### sung.resolve_songs(descriptors, , market=None, search_limit=10, client=None)
+### sung.resolve_songs(descriptors, `*`, market=None, search_limit=10, client=None)
 
 Resolve a list of descriptors. See [`resolve_song()`](#sung.resolve_song).
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`SongMatch`](sung.playlists.html.md#sung.playlists.SongMatch)]
 
-### sung.search_songs(title='', , lyrics='', artist='', data=None)
+### sung.search_songs(title='', `*`, lyrics='', artist='', data=None)
 
 Search for a song by title, lyrics, or artist.
 

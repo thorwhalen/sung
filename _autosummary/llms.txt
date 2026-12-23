@@ -2,7 +2,6 @@
 
 > Music data access
 
-
 ## Pages in this subsection
 
 - [sung](sung.html.md): Tools to get music metadata (from Spotify, Wikipedia, etc.)

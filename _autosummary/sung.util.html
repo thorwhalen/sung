@@ -376,6 +376,11 @@
 <span class="go">'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'</span>
 </pre></div>
 </div>
+<p>The query string of a link copied from Spotify is dropped:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cast_track_key</span><span class="p">(</span><span class="s2">"https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>
+<span class="go">'4iV5W9uYEdYUVa79Axb7Rh'</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -470,6 +475,11 @@ matching no known format is returned as is (assumed to be an id).</p>
 <span class="go">'https://api.spotify.com/v1/tracks/4iV5W9uYEdYUVa79Axb7Rh'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cast_track_key</span><span class="p">(</span><span class="s2">"4iV5W9uYEdYUVa79Axb7Rh"</span><span class="p">,</span> <span class="s2">"uri"</span><span class="p">)</span>
 <span class="go">'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'</span>
+</pre></div>
+</div>
+<p>The query string of a link copied from Spotify is dropped:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cast_track_key</span><span class="p">(</span><span class="s2">"https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>
+<span class="go">'4iV5W9uYEdYUVa79Axb7Rh'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -666,7 +676,7 @@ scope desires.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=995b0831"></script>
+</div><script src="../_static/documentation_options.js?v=301b7c57"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

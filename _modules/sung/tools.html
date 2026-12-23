@@ -437,8 +437,13 @@
         <span class="n">added_at_data</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">{</span><span class="s2">"added_at_datetime"</span><span class="p">:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"added_at"</span><span class="p">],</span> <span class="s2">"id"</span><span class="p">:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"track"</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]}</span>
             <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">playlist_tracks</span>
+            <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"track"</span><span class="p">]</span>
         <span class="p">]</span>
-        <span class="n">added_at_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">added_at_data</span><span class="p">)</span>
+        <span class="n">added_at_df</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">added_at_data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"added_at_datetime"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">])</span>
+            <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>  <span class="c1"># a track can be in a playlist more than once</span>
+            <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+        <span class="p">)</span>
         <span class="n">added_at_df</span><span class="p">[</span><span class="s2">"added_at_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">added_at_df</span><span class="p">[</span><span class="s2">"added_at_datetime"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span>
 
         <span class="c1"># Merge with the main dataframe</span>
@@ -690,16 +695,11 @@
         <span class="n">annotation_field</span><span class="p">:</span> <span class="n">SpotifyFeaturesT</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">scatterplot_kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Return the audio features dataframe."""</span>
+<span class="w">        </span><span class="sd">"""Scatter plot of two track features, with two more as color and size."""</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 
-        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">playlist</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">playlist</span><span class="o">.</span><span class="n">audio_features_df</span><span class="p">,</span>
-            <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">playlist</span><span class="o">.</span><span class="n">data</span>  <span class="c1"># metadata and audio features</span>
         <span class="c1"># scatter plot with danceability and energy, colored by popularity, with size as loudness</span>
         <span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="n">hue</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="o">**</span><span class="n">scatterplot_kwargs</span><span class="p">)</span>
 
@@ -800,7 +800,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=995b0831"></script>
+</div><script src="../../_static/documentation_options.js?v=301b7c57"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

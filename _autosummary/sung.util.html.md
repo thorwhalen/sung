@@ -36,7 +36,7 @@ Utility functions for the sung package.
 
 Environment variable naming the file that caches the Spotify OAuth token.
 
-### sung.util.cast_track_key(track_key, target_kind='uri', , src_kind=None)
+### sung.util.cast_track_key(track_key, target_kind='uri', `*`, src_kind=None)
 
 Convert a Spotify track key between different formats.
 
@@ -62,6 +62,13 @@ Convert a Spotify track key between different formats.
 'https://api.spotify.com/v1/tracks/4iV5W9uYEdYUVa79Axb7Rh'
 >>> cast_track_key("4iV5W9uYEdYUVa79Axb7Rh", "uri")
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
+```
+
+The query string of a link copied from Spotify is dropped:
+
+```pycon
+>>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
 ### sung.util.convert_date(date_str, read_formats=('%Y-%m-%d', '%Y', '%Y-%m'))
@@ -114,7 +121,7 @@ Ensure that a playlist ID is in the correct format.
 '37i9dQZF1DXcBWIGoYBM5M'
 ```
 
-### sung.util.ensure_track_id(track_key, , target_kind='id', src_kind=None)
+### sung.util.ensure_track_id(track_key, `*`, target_kind='id', src_kind=None)
 
 Convert a Spotify track key between different formats.
 
@@ -142,6 +149,13 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
+The query string of a link copied from Spotify is dropped:
+
+```pycon
+>>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+```
+
 ### sung.util.get_config(config_name)
 
 Get the value of a configuration variable.
@@ -149,7 +163,7 @@ Get the value of a configuration variable.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### sung.util.get_spotify_client(client=None, , ensure_scope='', scope='', auth=None, requests_session=True, client_credentials_manager=None, oauth_manager=None, auth_manager=None, proxies=None, requests_timeout=5, status_forcelist=None, retries=3, status_retries=3, backoff_factor=0.3, language=None, client_id=None, client_secret=None, redirect_uri=None, state=None, cache_path=None, username=None, show_dialog=False, open_browser=True, cache_handler=None)
+### sung.util.get_spotify_client(client=None, `*`, ensure_scope='', scope='', auth=None, requests_session=True, client_credentials_manager=None, oauth_manager=None, auth_manager=None, proxies=None, requests_timeout=5, status_forcelist=None, retries=3, status_retries=3, backoff_factor=0.3, language=None, client_id=None, client_secret=None, redirect_uri=None, state=None, cache_path=None, username=None, show_dialog=False, open_browser=True, cache_handler=None)
 
 Get a Spotify client.
 
@@ -188,7 +202,7 @@ The `{field_name: description}` of a pydantic model (blank ones skipped).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### sung.util.move_columns_to_back(df, columns, , allow_excess=True)
+### sung.util.move_columns_to_back(df, columns, `*`, allow_excess=True)
 
 Returns a copy of df with given columns in the back, in the order given.
 
@@ -201,7 +215,7 @@ Returns a copy of df with given columns in the back, in the order given.
 * **Returns:**
   The modified DataFrame.
 
-### sung.util.move_columns_to_front(df, columns, , allow_excess=True)
+### sung.util.move_columns_to_front(df, columns, `*`, allow_excess=True)
 
 Returns a copy of df with given columns in the front, in the order given.
 

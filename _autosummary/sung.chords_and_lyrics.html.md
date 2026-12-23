@@ -99,7 +99,7 @@ Combine both features:
 | [`FontSpec`](#sung.chords_and_lyrics.FontSpec)(\*, name, size, color, alpha)   |    |
 |-------------------------------------------------------------------------------------------|----|
 
-### *class* sung.chords_and_lyrics.FontSpec(, name, size, color, alpha)
+### *class* sung.chords_and_lyrics.FontSpec(`*`, name, size, color, alpha)
 
 Bases: `BaseModel`
 
@@ -127,7 +127,7 @@ Filter out non-lyrics content from a song.
 * **Returns:**
   Filtered list of song sections
 
-### sung.chords_and_lyrics.get_lyrics_and_chords_dataset(, zip_path=None, usecols=None)
+### sung.chords_and_lyrics.get_lyrics_and_chords_dataset(`*`, zip_path=None, usecols=None)
 
 Load the Kaggle chords-and-lyrics corpus (~135K songs) as a DataFrame.
 
@@ -221,7 +221,7 @@ Aggregator: render to ‘pdf’ or ‘text’.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None) | [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### sung.chords_and_lyrics.render_chords_and_lyrics_to_pdf(song, , output_path, title=None, page_size='A4', margin=72, lyrics_font=None, chords_font=None, title_font=None, spacing_chord_lyrics=None, spacing_group=None, spacing_paragraph=None)
+### sung.chords_and_lyrics.render_chords_and_lyrics_to_pdf(song, `*`, output_path, title=None, page_size='A4', margin=72, lyrics_font=None, chords_font=None, title_font=None, spacing_chord_lyrics=None, spacing_group=None, spacing_paragraph=None)
 
 Render song to PDF with styling parameters. Accepts raw text or parsed song.
 
@@ -241,6 +241,6 @@ Resolve page size from string or return the object as-is.
 * **Returns:**
   The appropriate page size object from reportlab
 
-### sung.chords_and_lyrics.search_songs(title='', , lyrics='', artist='', data=None)
+### sung.chords_and_lyrics.search_songs(title='', `*`, lyrics='', artist='', data=None)
 
 Search for a song by title, lyrics, or artist.

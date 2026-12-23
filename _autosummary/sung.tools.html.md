@@ -23,7 +23,7 @@ Get bytes of content from `thorwhalen/content`, automatically caching locally.
 b = get_content_bytes('tables/csv/projects.csv', max_age=None)
 ```
 
-### sung.tools.raw_github_url(path=None, , repo_stub='thorwhalen/sung_content', branch=None, url_prefix='https://raw.githubusercontent.com')
+### sung.tools.raw_github_url(path=None, `*`, repo_stub='thorwhalen/sung_content', branch=None, url_prefix='https://raw.githubusercontent.com')
 
 Return the raw github url for a given path in a given repo and branch.
 

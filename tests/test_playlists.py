@@ -335,3 +335,10 @@ def test_an_accent_that_was_typed_counts(title):
     schoen, schon = candidate(title, ["A"], 0), candidate("Schon", ["A"], 90)
     assert _score_candidate(schoen, "Schön", None) > _score_candidate(schon, "Schön", None)
     assert _score_candidate(schon, "Schon", None) > _score_candidate(schoen, "Schon", None)
+
+
+def test_an_accent_counts_wherever_the_title_has_it():
+    wanted = candidate("La Bohème", ["Charles Aznavour"], 50)
+    other = candidate("Bohème", ["Someone Else"], 50)
+    query = "Bohème", "Aznavour"
+    assert _score_candidate(wanted, *query) > _score_candidate(other, *query)

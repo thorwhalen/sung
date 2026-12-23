@@ -178,7 +178,7 @@ def _score_candidate(
     # An accent that was typed counts: "Schön - Remastered" goes before "Schon"
     typed = _normalize(query_name, keep_accents=True)
     found = _normalize(cand_name, keep_accents=True)
-    if typed != qn and not (found.startswith(typed) or typed.startswith(found)):
+    if typed != qn and not (typed in found or found in typed):
         score -= 50
 
     # Artist match (only if user provided one)

@@ -320,3 +320,17 @@ def test_an_artist_typed_without_accents_wins_over_a_track_with_the_whole_text()
     )
     assert resolve_song("Halo by Beyonce", client=client).track_id == halo["id"]
     assert len(client.queries) == 1
+
+
+@pytest.mark.parametrize("name, other", [("パパ", "ハハ"), ("Твой", "Твои"), ("사라", "사랑")])
+def test_a_mark_that_makes_another_letter_counts(name, other):
+    assert not _same_song(candidate(name, ["A"]), candidate(other, ["A"]))
+    assert _score_candidate(candidate(name, ["A"], 0), name, "A") > _score_candidate(
+        candidate(other, ["A"], 100), name, "A"
+    )
+
+
+def test_an_accent_that_was_typed_counts():
+    schoen, schon = candidate("Schön", ["A"], 0), candidate("Schon", ["A"], 100)
+    assert _score_candidate(schoen, "Schön", None) > _score_candidate(schon, "Schön", None)
+    assert _score_candidate(schon, "Schon", None) > _score_candidate(schoen, "Schon", None)

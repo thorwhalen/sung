@@ -122,14 +122,23 @@ def parse_song_descriptor(descriptor: SongDescriptor) -> tuple[str, Optional[str
     raise TypeError(f"Unsupported song descriptor type: {type(descriptor).__name__}")
 
 
-def _normalize(text: str) -> str:
-    """Letters and digits only, lower-case and without accents.
+def _normalize(text: str, *, keep_accents: bool = False) -> str:
+    """Letters and digits only, lower-case, and Latin letters without their accents.
 
-    >>> _normalize("Beyoncé - Déjà Vu!")
-    'beyoncedejavu'
+    In other scripts a mark can make another letter (the Japanese pa and ha), so it stays.
+
+    >>> _normalize("Beyoncé - Déjà Vu!"), _normalize("Déjà Vu", keep_accents=True)
+    ('beyoncedejavu', 'déjàvu')
     """
-    decomposed = unicodedata.normalize("NFKD", text)  # accents become marks of their own
-    return "".join(ch.lower() for ch in decomposed if ch.isalnum())
+
+    def _without_accent(ch):
+        base = unicodedata.normalize("NFD", ch)[0]
+        return base if base.isascii() else ch
+
+    text = "".join(ch for ch in unicodedata.normalize("NFC", text) if ch.isalnum())
+    if not keep_accents:
+        text = "".join(map(_without_accent, text))
+    return text.lower()
 
 
 def _same_song(a: dict, b: dict) -> bool:
@@ -161,6 +170,9 @@ def _score_candidate(
     # Title match: exact > prefix > substring
     if cn == qn:
         score += 100
+        typed = _normalize(query_name, keep_accents=True)
+        if typed not in (qn, _normalize(cand_name, keep_accents=True)):
+            score -= 15  # an accent was typed that is not there: outweighs popularity
     elif cn.startswith(qn) or qn.startswith(cn):
         score += 60
     elif qn in cn or cn in qn:

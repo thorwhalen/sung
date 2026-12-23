@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.4103312492370605,
-  "commit_message": "Merge fc976894ffce764df9221aab00ce5173831eeff1 into 326d958501f46dd5c022767b8647012c1280b9cc",
-  "commit_sha": "b6facdc425c7b0f95ed2cee96b1fc0dbaeeb11ce",
+  "collection_duration_seconds": 1.3547451496124268,
+  "commit_message": "Fix song names holding \"by\", playlist references and stale playlist data (#24)\n\n* Fix song names holding \"by\", playlist references and stale playlist data\n\n- \"Stand by Me by Ben E. King\" is split on its last \"by\". When a text such as\n  \"Stand by Me\", read as a title and an artist, finds no such song by that\n  artist, the whole text is searched as a title.\n- PlaylistReader and Playlist turn a url, uri or href into the playlist id, as\n  the package's own example passes a url. Adding or removing tracks now also\n  drops data, audio_features and the other cached values.\n- Tracks are asked for 50 at a time and removed 100 at a time, the limits of\n  the Spotify API.\n- cast_track_key drops the query string of a copied track link.\n- TracksAnalysis puts the added dates on the right tracks (they were all\n  missing), and plot_features_scatter reads its columns from `data`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Match names typed without accents, and forget the tracks after a failed change\n\nA cover titled 'Halo by Beyonce' won over the song by Beyonc\u00e9. A change in several\nrequests may fail after the first ones went through.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Drop accents of Latin letters only\n\nIn other scripts the mark makes another letter: pa and ha in Japanese, or the last letter\nof Tvoy and Tvoi in Russian. An accent that was typed counts when choosing between songs.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Count a typed accent for longer titles too\n\n'Schon' won over 'Sch\u00f6n - Remastered 2011' for the query 'Sch\u00f6n'.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Count a typed accent wherever the title has it\n\n'La Boh\u00e8me' lost to 'Boh\u00e8me' by another artist for the query 'Boh\u00e8me - Aznavour'.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "39933b8911786f9e61e14216787e1905b96945c5",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -33,14 +33,14 @@
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-23T21:37:54Z",
+      "last_success_timestamp": "2026-12-23T21:38:08Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/thorwhalen/sung/actions/runs/51443851915",
+      "run_url": "https://github.com/thorwhalen/sung/actions/runs/51443859057",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T21:38:01.930462Z",
+  "timestamp": "2026-12-23T21:42:31.605114Z",
   "workflow_status": {}
 }

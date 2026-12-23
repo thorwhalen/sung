@@ -23,6 +23,7 @@ The lower-level :func:`resolve_song` returns the chosen match plus the full
 ranked candidate list, which the CLI uses to surface ambiguous matches.
 """
 
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Optional, Union
 from collections.abc import Iterable, Sequence
@@ -122,7 +123,13 @@ def parse_song_descriptor(descriptor: SongDescriptor) -> tuple[str, Optional[str
 
 
 def _normalize(text: str) -> str:
-    return "".join(ch.lower() for ch in text if ch.isalnum())
+    """Letters and digits only, lower-case and without accents.
+
+    >>> _normalize("Beyoncé - Déjà Vu!")
+    'beyoncedejavu'
+    """
+    decomposed = unicodedata.normalize("NFKD", text)  # accents become marks of their own
+    return "".join(ch.lower() for ch in decomposed if ch.isalnum())
 
 
 def _same_song(a: dict, b: dict) -> bool:

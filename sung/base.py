@@ -515,20 +515,24 @@ class Playlist(PlaylistReader, MutableMapping[TrackId, TrackMetadata]):
             track_list = [track_list]
         else:
             track_list = list(track_list)
-        for i in range(0, len(track_list), 100):
-            self.client.playlist_add_items(self.playlist_id, track_list[i : i + 100])
-        self._invalidate_cache()
+        try:
+            for chunk in _chunks(track_list, _MAX_PLAYLIST_ITEMS_PER_REQUEST):
+                self.client.playlist_add_items(self.playlist_id, chunk)
+        finally:  # a request may fail after others succeeded
+            self._invalidate_cache()
 
     def delete_songs(self, track_list: TrackId | Iterable[TrackId]) -> None:
         if isinstance(track_list, str):
             track_list = [track_list]
         else:
             track_list = list(track_list)
-        for chunk in _chunks(track_list, _MAX_PLAYLIST_ITEMS_PER_REQUEST):
-            self.client.playlist_remove_all_occurrences_of_items(
-                self.playlist_id, chunk
-            )
-        self._invalidate_cache()
+        try:
+            for chunk in _chunks(track_list, _MAX_PLAYLIST_ITEMS_PER_REQUEST):
+                self.client.playlist_remove_all_occurrences_of_items(
+                    self.playlist_id, chunk
+                )
+        finally:  # a request may fail after others succeeded
+            self._invalidate_cache()
 
     def extend(self, track_list: Iterable[TrackId]) -> None:
         self.add_songs(track_list)

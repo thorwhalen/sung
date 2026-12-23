@@ -307,3 +307,16 @@ def test_an_artist_given_apart_is_never_read_as_part_of_the_title():
     client = SearchClient({'track:"Stand by Me"': [STAND_BY_ME]})
     assert resolve_song(("Stand", "Me"), client=client).not_found
     assert resolve_song("Stand - Me", client=client).not_found
+
+
+def test_an_artist_typed_without_accents_wins_over_a_track_with_the_whole_text():
+    halo = candidate("Halo", ["Beyoncé"])
+    cover = candidate("Halo by Beyonce", ["A Cover Band"])
+    client = SearchClient(
+        {
+            'track:"Halo" artist:"Beyonce"': [halo],
+            'track:"Halo by Beyonce"': [cover],
+        }
+    )
+    assert resolve_song("Halo by Beyonce", client=client).track_id == halo["id"]
+    assert len(client.queries) == 1

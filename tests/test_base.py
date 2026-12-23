@@ -295,3 +295,33 @@ def test_requests_stay_within_the_limits_of_the_api():
     Playlist(PLAYLIST_ID, client=client).delete_songs(m["id"] for m in many)
     assert client.batch_sizes == [100, 20]
     assert client.playlist == []
+
+
+@pytest.mark.parametrize("change", ["delete_songs", "add_songs"])
+def test_a_change_that_fails_halfway_is_seen(change):
+    from sung.base import Playlist
+
+    metas = [track_meta(f"{i:022d}", f"Song {i}", ["A"]) for i in range(150)]
+    client = PlaylistClient(metas)
+    playlist = Playlist(PLAYLIST_ID, client=client)
+    assert len(playlist) == 150
+
+    method = {
+        "delete_songs": "playlist_remove_all_occurrences_of_items",
+        "add_songs": "playlist_add_items",
+    }[change]
+    request = getattr(client, method)
+
+    def fail_on_the_second(playlist_id, items):
+        if len(items) < 100:
+            raise ConnectionError("lost")
+        request(playlist_id, items)
+
+    setattr(client, method, fail_on_the_second)
+    if change == "add_songs":
+        client.playlist = client.playlist[:20]
+        playlist = Playlist(PLAYLIST_ID, client=client)
+        assert len(playlist) == 20
+    with pytest.raises(ConnectionError):
+        getattr(playlist, change)([meta["id"] for meta in metas][20:])
+    assert len(playlist) == {"delete_songs": 50, "add_songs": 120}[change]

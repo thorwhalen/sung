@@ -602,7 +602,13 @@ def cast_track_key(
     >>> cast_track_key("4iV5W9uYEdYUVa79Axb7Rh", "uri")
     'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 
+    The query string of a link copied from Spotify is dropped:
+
+    >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+    '4iV5W9uYEdYUVa79Axb7Rh'
+
     """
+    track_key = track_key.split("?")[0]
     if target_kind not in _track_key_templates:
         raise ValueError(f"Unsupported target kind: {target_kind}")
     if src_kind is not None and src_kind not in _track_key_templates:

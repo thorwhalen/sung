@@ -182,8 +182,13 @@ class TracksAnalysis:
         added_at_data = [
             {"added_at_datetime": item["added_at"], "id": item["track"]["id"]}
             for item in playlist_tracks
+            if item["track"]
         ]
-        added_at_df = pd.DataFrame(added_at_data)
+        added_at_df = (
+            pd.DataFrame(added_at_data, columns=["added_at_datetime", "id"])
+            .drop_duplicates("id")  # a track can be in a playlist more than once
+            .set_index("id")
+        )
         added_at_df["added_at_date"] = added_at_df["added_at_datetime"].str[:10]
 
         # Merge with the main dataframe
@@ -435,16 +440,11 @@ class TracksAnalysis:
         annotation_field: SpotifyFeaturesT | None = None,
         **scatterplot_kwargs,
     ):
-        """Return the audio features dataframe."""
+        """Scatter plot of two track features, with two more as color and size."""
         import seaborn as sns
         from matplotlib import pyplot as plt
 
-        df = pd.merge(
-            self.playlist.data,
-            self.playlist.audio_features_df,
-            left_index=True,
-            right_index=True,
-        )
+        df = self.playlist.data  # metadata and audio features
         # scatter plot with danceability and energy, colored by popularity, with size as loudness
         sns.scatterplot(data=df, x=x, y=y, hue=hue, size=size, **scatterplot_kwargs)
 

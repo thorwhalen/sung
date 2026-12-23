@@ -15,6 +15,7 @@ from sung.playlists import (
     _same_song,
     _score_candidate,
     parse_song_descriptor,
+    resolve_song,
 )
 
 
@@ -233,3 +234,76 @@ def test_parse_songs_file_strips_markdown_scaffolding():
 
 def test_parse_songs_file_ignores_blank_and_comment_lines():
     assert _parse_songs_file("\n\n# nope\n   \nClocks\n") == ["Clocks"]
+
+
+# ---------------------------------------------------------------------------
+# Resolving a descriptor that holds " by "
+
+
+class SearchClient:
+    """A client whose search answers from a table of ``{query: candidates}``."""
+
+    def __init__(self, answers):
+        self.answers = answers
+        self.queries = []
+
+    def search(self, q, **_):
+        self.queries.append(q)
+        return {"tracks": {"items": self.answers.get(q, [])}}
+
+
+STAND_BY_ME = candidate("Stand by Me", ["Ben E. King"], 80)
+
+
+def test_a_title_holding_by_keeps_it_when_the_artist_follows():
+    assert parse_song_descriptor("Stand by Me by Ben E. King") == (
+        "Stand by Me",
+        "Ben E. King",
+    )
+    client = SearchClient({'track:"Stand by Me" artist:"Ben E. King"': [STAND_BY_ME]})
+    match = resolve_song("Stand by Me by Ben E. King", client=client)
+    assert match.track_id == STAND_BY_ME["id"]
+    assert len(client.queries) == 1
+
+
+@pytest.mark.parametrize(
+    "read_as_title_and_artist",
+    [[], [candidate("Stand", ["James"], 90)], [candidate("Stand", ["R.E.M."], 90)]],
+)
+def test_a_title_holding_by_is_found_without_an_artist(read_as_title_and_artist):
+    client = SearchClient(
+        {
+            'track:"Stand" artist:"Me"': read_as_title_and_artist,
+            'track:"Stand by Me"': [STAND_BY_ME],
+        }
+    )
+    match = resolve_song("Stand by Me", client=client)
+    assert match.track_id == STAND_BY_ME["id"]
+    assert (match.query_name, match.query_artist) == ("Stand by Me", None)
+
+
+@pytest.mark.parametrize("title", ["Clocks", "Clocks - Remastered 2016"])
+def test_title_by_artist_needs_one_search(title):
+    clocks = candidate(title, ["Coldplay"])
+    client = SearchClient({'track:"Clocks" artist:"Coldplay"': [clocks]})
+    assert resolve_song("Clocks by Coldplay", client=client).track_id == clocks["id"]
+    assert len(client.queries) == 1
+
+
+def test_an_inexact_artist_is_kept_when_no_track_has_the_whole_title():
+    song = candidate("Yesterday", ["Paul McCartney"])
+    client = SearchClient(
+        {
+            'track:"Yesterday" artist:"McCartney"': [song],
+            'track:"Yesterday by McCartney"': [candidate("Something Else", ["X"], 99)],
+        }
+    )
+    match = resolve_song("Yesterday by McCartney", client=client)
+    assert match.track_id == song["id"]
+    assert (match.query_name, match.query_artist) == ("Yesterday", "McCartney")
+
+
+def test_an_artist_given_apart_is_never_read_as_part_of_the_title():
+    client = SearchClient({'track:"Stand by Me"': [STAND_BY_ME]})
+    assert resolve_song(("Stand", "Me"), client=client).not_found
+    assert resolve_song("Stand - Me", client=client).not_found

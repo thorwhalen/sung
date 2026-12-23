@@ -41,6 +41,7 @@ from sung.util import (
     extractor,
     convert_date,
     cast_track_key,
+    ensure_playlist_id,
     ensure_track_id,
     SearchTypeT,
     TrackId,
@@ -105,10 +106,26 @@ def process_track_columns(df):
 TrackKeySpec = Union[TrackId, int, slice, Iterable[TrackId]]
 
 
+# The most items the Spotify Web API takes in one request
+_MAX_TRACKS_PER_REQUEST = 50
+_MAX_PLAYLIST_ITEMS_PER_REQUEST = 100
+
+
+def _chunks(items: Sequence, size: int) -> Iterable[Sequence]:
+    """
+    >>> list(_chunks([1, 2, 3, 4, 5], 2))
+    [[1, 2], [3, 4], [5]]
+    """
+    return (items[i : i + size] for i in range(0, len(items), size))
+
+
 def track_ids_to_metas(track_ids, client):
     """Convert track IDs to track metadata using the Spotify client."""
-    response = client.tracks(track_ids)
-    return response["tracks"]
+    return [
+        meta
+        for chunk in _chunks(list(track_ids), _MAX_TRACKS_PER_REQUEST)
+        for meta in client.tracks(chunk)["tracks"]
+    ]
 
 
 def track_metas_to_track_ids(track_metas):
@@ -409,13 +426,13 @@ def search_tracks(
 
 
 class PlaylistReader(Tracks, Mapping[TrackId, TrackMetadata]):
-    """Read-only access to a Spotify playlist."""
+    """Read-only access to a Spotify playlist, given its id, url, uri or href."""
 
     def __init__(self, playlist_id: str, *, client: Any | None = None):
         if client is None:
             client = get_spotify_client()
         self.client = client
-        self.playlist_id = playlist_id
+        self.playlist_id = ensure_playlist_id(playlist_id)
         self._tracks: Tracks | None = None  # Will be a Tracks instance
 
     def __repr__(self) -> str:
@@ -498,19 +515,24 @@ class Playlist(PlaylistReader, MutableMapping[TrackId, TrackMetadata]):
             track_list = [track_list]
         else:
             track_list = list(track_list)
-        for i in range(0, len(track_list), 100):
-            self.client.playlist_add_items(self.playlist_id, track_list[i : i + 100])
-        self._invalidate_cache()
+        try:
+            for chunk in _chunks(track_list, _MAX_PLAYLIST_ITEMS_PER_REQUEST):
+                self.client.playlist_add_items(self.playlist_id, chunk)
+        finally:  # a request may fail after others succeeded
+            self._invalidate_cache()
 
     def delete_songs(self, track_list: TrackId | Iterable[TrackId]) -> None:
         if isinstance(track_list, str):
             track_list = [track_list]
         else:
             track_list = list(track_list)
-        self.client.playlist_remove_all_occurrences_of_items(
-            self.playlist_id, track_list
-        )
-        self._invalidate_cache()
+        try:
+            for chunk in _chunks(track_list, _MAX_PLAYLIST_ITEMS_PER_REQUEST):
+                self.client.playlist_remove_all_occurrences_of_items(
+                    self.playlist_id, chunk
+                )
+        finally:  # a request may fail after others succeeded
+            self._invalidate_cache()
 
     def extend(self, track_list: Iterable[TrackId]) -> None:
         self.add_songs(track_list)
@@ -519,7 +541,12 @@ class Playlist(PlaylistReader, MutableMapping[TrackId, TrackMetadata]):
         self.extend([track_id])
 
     def _invalidate_cache(self) -> None:
-        self._tracks = None  # Invalidate the cached Tracks instance
+        """Forget the tracks, and everything computed from them."""
+        self._tracks = None
+        for cls in type(self).__mro__:
+            for name, attribute in vars(cls).items():
+                if isinstance(attribute, cached_property):
+                    self.__dict__.pop(name, None)
 
     @classmethod
     def create_from_track_list(

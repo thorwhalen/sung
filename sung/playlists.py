@@ -23,6 +23,7 @@ The lower-level :func:`resolve_song` returns the chosen match plus the full
 ranked candidate list, which the CLI uses to surface ambiguous matches.
 """
 
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Optional, Union
 from collections.abc import Iterable, Sequence
@@ -64,6 +65,9 @@ class SongMatch:
         )
 
 
+_BY = " by "
+
+
 def parse_song_descriptor(descriptor: SongDescriptor) -> tuple[str, Optional[str]]:
     """Parse a song descriptor into ``(name, artist_or_None)``.
 
@@ -80,6 +84,8 @@ def parse_song_descriptor(descriptor: SongDescriptor) -> tuple[str, Optional[str
     ('Clocks', 'Coldplay')
     >>> parse_song_descriptor("Clocks by Coldplay")
     ('Clocks', 'Coldplay')
+    >>> parse_song_descriptor("Stand by Me by Ben E. King")
+    ('Stand by Me', 'Ben E. King')
     >>> parse_song_descriptor(("Believer", "Imagine Dragons"))
     ('Believer', 'Imagine Dragons')
     >>> parse_song_descriptor({"name": "Fix You", "artist": "Coldplay"})
@@ -104,17 +110,35 @@ def parse_song_descriptor(descriptor: SongDescriptor) -> tuple[str, Optional[str
     if isinstance(descriptor, str):
         text = descriptor.strip()
         # Try "Title - Artist", "Title — Artist", "Title – Artist", "Title by Artist"
-        for sep in (" — ", " – ", " - ", " by "):
+        for sep in (" — ", " – ", " - "):
             if sep in text:
                 left, right = text.split(sep, 1)
                 return left.strip(), right.strip()
+        if _BY in text:  # the last one: a title may hold the word too
+            left, right = text.rsplit(_BY, 1)
+            return left.strip(), right.strip()
         return text, None
 
     raise TypeError(f"Unsupported song descriptor type: {type(descriptor).__name__}")
 
 
-def _normalize(text: str) -> str:
-    return "".join(ch.lower() for ch in text if ch.isalnum())
+def _normalize(text: str, *, keep_accents: bool = False) -> str:
+    """Letters and digits only, lower-case, and Latin letters without their accents.
+
+    In other scripts a mark can make another letter (the Japanese pa and ha), so it stays.
+
+    >>> _normalize("Beyoncé - Déjà Vu!"), _normalize("Déjà Vu", keep_accents=True)
+    ('beyoncedejavu', 'déjàvu')
+    """
+
+    def _without_accent(ch):
+        base = unicodedata.normalize("NFD", ch)[0]
+        return base if base.isascii() else ch
+
+    text = "".join(ch for ch in unicodedata.normalize("NFC", text) if ch.isalnum())
+    if not keep_accents:
+        text = "".join(map(_without_accent, text))
+    return text.lower()
 
 
 def _same_song(a: dict, b: dict) -> bool:
@@ -151,6 +175,12 @@ def _score_candidate(
     elif qn in cn or cn in qn:
         score += 30
 
+    # An accent that was typed counts: "Schön - Remastered" goes before "Schon"
+    typed = _normalize(query_name, keep_accents=True)
+    found = _normalize(cand_name, keep_accents=True)
+    if typed != qn and not (typed in found or found in typed):
+        score -= 50
+
     # Artist match (only if user provided one)
     if query_artist:
         qa = _normalize(query_artist)
@@ -180,6 +210,23 @@ def _score_candidate(
     return score
 
 
+def _is_title_by_artist(candidate: dict, name: str, artist: str) -> bool:
+    """True if ``candidate`` is a version of the song ``name`` by just that ``artist``.
+
+    >>> stand = {"name": "Stand - Live", "artists": [{"name": "The Me"}]}
+    >>> _is_title_by_artist(stand, "Stand", "me"), _is_title_by_artist(stand, "Stand", "M")
+    (True, False)
+    """
+
+    def _artist_key(text):
+        return _normalize(text.lower().removeprefix("the "))
+
+    return _normalize(candidate.get("name", "")).startswith(_normalize(name)) and any(
+        _artist_key(a["name"]) == _artist_key(artist)
+        for a in candidate.get("artists", [])
+    )
+
+
 def resolve_song(
     descriptor: SongDescriptor,
     *,
@@ -193,27 +240,51 @@ def resolve_song(
     Returns a :class:`SongMatch` with the best candidate selected. The match
     is flagged ``ambiguous`` when the top two candidates score within
     ``ambiguous_score_gap`` of each other (callers may want to confirm).
+
+    A string such as ``"Stand by Me"`` can be a title and an artist or a title alone. It
+    is read as a title and an artist first; when that finds no such song by that artist,
+    the whole text is searched as a title, and kept if a track has that title.
     """
-    name, artist = parse_song_descriptor(descriptor)
 
-    # Use Spotify field-qualified search when we have an artist
-    if artist:
-        query = f'track:"{name}" artist:"{artist}"'
-    else:
-        query = f'track:"{name}"'
+    def _ranked_candidates(name, artist):
+        # Use Spotify field-qualified search when we have an artist
+        if artist:
+            query = f'track:"{name}" artist:"{artist}"'
+        else:
+            query = f'track:"{name}"'
 
-    candidates = search_tracks(
-        query=query, market=market, limit=search_limit, client=client
-    )
-
-    # Fallback: if a qualified search returns nothing, try a plain query
-    if not candidates:
-        plain = f"{name} {artist}".strip() if artist else name
         candidates = search_tracks(
-            query=plain, market=market, limit=search_limit, client=client
+            query=query, market=market, limit=search_limit, client=client
         )
 
-    if not candidates:
+        # Fallback: if a qualified search returns nothing, try a plain query
+        if not candidates:
+            plain = f"{name} {artist}".strip() if artist else name
+            candidates = search_tracks(
+                query=plain, market=market, limit=search_limit, client=client
+            )
+        return sorted(
+            ((c, _score_candidate(c, name, artist)) for c in candidates),
+            key=lambda x: x[1],
+            reverse=True,
+        )
+
+    name, artist = parse_song_descriptor(descriptor)
+    scored = _ranked_candidates(name, artist)
+
+    if isinstance(descriptor, str) and artist:
+        title = descriptor.strip()
+        split_on_by = title == f"{name}{_BY}{artist}"
+        if split_on_by and not (
+            scored and _is_title_by_artist(scored[0][0], name, artist)
+        ):
+            as_title = _ranked_candidates(title, None)
+            if as_title and _normalize(as_title[0][0].get("name", "")).startswith(
+                _normalize(title)
+            ):
+                name, artist, scored = title, None, as_title
+
+    if not scored:
         return SongMatch(
             descriptor=descriptor,
             query_name=name,
@@ -223,11 +294,6 @@ def resolve_song(
             not_found=True,
         )
 
-    scored = sorted(
-        ((c, _score_candidate(c, name, artist)) for c in candidates),
-        key=lambda x: x[1],
-        reverse=True,
-    )
     best, best_score = scored[0]
     runner_up = scored[1][0] if len(scored) > 1 else None
     runner_up_score = scored[1][1] if len(scored) > 1 else float("-inf")

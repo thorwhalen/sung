@@ -15,6 +15,7 @@ from sung.playlists import (
     _same_song,
     _score_candidate,
     parse_song_descriptor,
+    resolve_song,
 )
 
 
@@ -233,3 +234,111 @@ def test_parse_songs_file_strips_markdown_scaffolding():
 
 def test_parse_songs_file_ignores_blank_and_comment_lines():
     assert _parse_songs_file("\n\n# nope\n   \nClocks\n") == ["Clocks"]
+
+
+# ---------------------------------------------------------------------------
+# Resolving a descriptor that holds " by "
+
+
+class SearchClient:
+    """A client whose search answers from a table of ``{query: candidates}``."""
+
+    def __init__(self, answers):
+        self.answers = answers
+        self.queries = []
+
+    def search(self, q, **_):
+        self.queries.append(q)
+        return {"tracks": {"items": self.answers.get(q, [])}}
+
+
+STAND_BY_ME = candidate("Stand by Me", ["Ben E. King"], 80)
+
+
+def test_a_title_holding_by_keeps_it_when_the_artist_follows():
+    assert parse_song_descriptor("Stand by Me by Ben E. King") == (
+        "Stand by Me",
+        "Ben E. King",
+    )
+    client = SearchClient({'track:"Stand by Me" artist:"Ben E. King"': [STAND_BY_ME]})
+    match = resolve_song("Stand by Me by Ben E. King", client=client)
+    assert match.track_id == STAND_BY_ME["id"]
+    assert len(client.queries) == 1
+
+
+@pytest.mark.parametrize(
+    "read_as_title_and_artist",
+    [[], [candidate("Stand", ["James"], 90)], [candidate("Stand", ["R.E.M."], 90)]],
+)
+def test_a_title_holding_by_is_found_without_an_artist(read_as_title_and_artist):
+    client = SearchClient(
+        {
+            'track:"Stand" artist:"Me"': read_as_title_and_artist,
+            'track:"Stand by Me"': [STAND_BY_ME],
+        }
+    )
+    match = resolve_song("Stand by Me", client=client)
+    assert match.track_id == STAND_BY_ME["id"]
+    assert (match.query_name, match.query_artist) == ("Stand by Me", None)
+
+
+@pytest.mark.parametrize("title", ["Clocks", "Clocks - Remastered 2016"])
+def test_title_by_artist_needs_one_search(title):
+    clocks = candidate(title, ["Coldplay"])
+    client = SearchClient({'track:"Clocks" artist:"Coldplay"': [clocks]})
+    assert resolve_song("Clocks by Coldplay", client=client).track_id == clocks["id"]
+    assert len(client.queries) == 1
+
+
+def test_an_inexact_artist_is_kept_when_no_track_has_the_whole_title():
+    song = candidate("Yesterday", ["Paul McCartney"])
+    client = SearchClient(
+        {
+            'track:"Yesterday" artist:"McCartney"': [song],
+            'track:"Yesterday by McCartney"': [candidate("Something Else", ["X"], 99)],
+        }
+    )
+    match = resolve_song("Yesterday by McCartney", client=client)
+    assert match.track_id == song["id"]
+    assert (match.query_name, match.query_artist) == ("Yesterday", "McCartney")
+
+
+def test_an_artist_given_apart_is_never_read_as_part_of_the_title():
+    client = SearchClient({'track:"Stand by Me"': [STAND_BY_ME]})
+    assert resolve_song(("Stand", "Me"), client=client).not_found
+    assert resolve_song("Stand - Me", client=client).not_found
+
+
+def test_an_artist_typed_without_accents_wins_over_a_track_with_the_whole_text():
+    halo = candidate("Halo", ["Beyoncé"])
+    cover = candidate("Halo by Beyonce", ["A Cover Band"])
+    client = SearchClient(
+        {
+            'track:"Halo" artist:"Beyonce"': [halo],
+            'track:"Halo by Beyonce"': [cover],
+        }
+    )
+    assert resolve_song("Halo by Beyonce", client=client).track_id == halo["id"]
+    assert len(client.queries) == 1
+
+
+@pytest.mark.parametrize("name, other", [("パパ", "ハハ"), ("Твой", "Твои"), ("사라", "사랑")])
+def test_a_mark_that_makes_another_letter_counts(name, other):
+    assert not _same_song(candidate(name, ["A"]), candidate(other, ["A"]))
+    assert _score_candidate(candidate(name, ["A"], 0), name, "A") > _score_candidate(
+        candidate(other, ["A"], 100), name, "A"
+    )
+
+
+@pytest.mark.parametrize("title", ["Schön", "Schön - Remastered 2011"])
+def test_an_accent_that_was_typed_counts(title):
+    schoen, schon = candidate(title, ["A"], 0), candidate("Schon", ["A"], 90)
+    assert _score_candidate(schoen, "Schön", None) > _score_candidate(schon, "Schön", None)
+    assert _score_candidate(schon, "Schon", None) > _score_candidate(schoen, "Schon", None)
+
+
+def test_an_accent_counts_wherever_the_title_has_it():
+    wanted = candidate("La Bohème", ["Charles Aznavour"], 50)
+    other = candidate("Bohème", ["Someone Else"], 50)
+    query = "Bohème", "Aznavour"
+    assert _score_candidate(wanted, *query) > _score_candidate(other, *query)

@@ -324,3 +324,11 @@ def test_an_explicit_cache_handler_is_kept(monkeypatch):
         cache_handler=handler,
     )
     assert oauth.cache_handler is handler
+
+
+def test_a_copied_track_link_is_read_without_its_query_string():
+    track_id = "4iV5W9uYEdYUVa79Axb7Rh"
+    link = f"https://open.spotify.com/track/{track_id}?si=0123456789abcdef"
+    assert cast_track_key(link, "id") == track_id
+    assert cast_track_key(link, "id", src_kind="url") == track_id
+    assert cast_track_key(link) == f"spotify:track:{track_id}"

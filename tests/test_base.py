@@ -204,3 +204,124 @@ def test_playlist_reader_is_a_tracks_base():
     from sung.base import PlaylistReader, TracksBase
 
     assert issubclass(PlaylistReader, TracksBase)
+
+
+# ---------------------------------------------------------------------------
+# Playlists
+
+
+PLAYLIST_ID = "37i9dQZF1DXcBWIGoYBM5M"
+
+
+class PlaylistClient:
+    """An in-memory stand-in for the playlist part of the Spotify client."""
+
+    def __init__(self, metas):
+        self.metas = {meta["id"]: meta for meta in metas}
+        self.playlist = list(self.metas)
+        self.batch_sizes = []
+
+    def playlist_items(self, playlist_id, **_):
+        assert playlist_id == PLAYLIST_ID
+        items = [{"track": self.metas[track_id]} for track_id in self.playlist]
+        return {"items": items, "next": None}
+
+    def playlist_add_items(self, playlist_id, items):
+        assert playlist_id == PLAYLIST_ID
+        self.playlist += items
+
+    def playlist_remove_all_occurrences_of_items(self, playlist_id, items):
+        assert playlist_id == PLAYLIST_ID
+        self.batch_sizes.append(len(items))
+        self.playlist = [x for x in self.playlist if x not in items]
+
+    def tracks(self, track_ids):
+        self.batch_sizes.append(len(track_ids))
+        return {"tracks": [self.metas[track_id] for track_id in track_ids]}
+
+    def audio_features(self, track_ids):
+        from sung.util import spotify_audio_features_fields
+
+        return [
+            {"id": track_id, **dict.fromkeys(spotify_audio_features_fields, 0.5)}
+            for track_id in track_ids
+        ]
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        PLAYLIST_ID,
+        f"spotify:playlist:{PLAYLIST_ID}",
+        f"https://open.spotify.com/playlist/{PLAYLIST_ID}",
+        f"https://open.spotify.com/playlist/{PLAYLIST_ID}?si=abc",
+    ],
+)
+def test_a_playlist_is_given_by_any_reference(metas, reference):
+    from sung.base import Playlist
+
+    playlist = Playlist(reference, client=PlaylistClient(metas))
+    assert playlist.playlist_id == PLAYLIST_ID
+    assert playlist.playlist_url == f"https://open.spotify.com/playlist/{PLAYLIST_ID}"
+    assert list(playlist) == [TRACK_ID_1, TRACK_ID_2]
+
+
+def test_a_changed_playlist_has_new_data(metas):
+    from sung.base import Playlist
+
+    playlist = Playlist(PLAYLIST_ID, client=PlaylistClient(metas))
+    assert list(playlist.data.index) == [TRACK_ID_1, TRACK_ID_2]
+    assert set(playlist.audio_features) == {TRACK_ID_1, TRACK_ID_2}
+
+    del playlist[TRACK_ID_1]
+    assert list(playlist.data.index) == [TRACK_ID_2]
+    assert set(playlist.audio_features) == {TRACK_ID_2}
+    assert list(playlist.numerical_features_df.index) == [TRACK_ID_2]
+
+    playlist.append(TRACK_ID_1)
+    assert list(playlist.data.index) == [TRACK_ID_2, TRACK_ID_1]
+
+
+def test_requests_stay_within_the_limits_of_the_api():
+    from sung.base import Playlist
+
+    many = [track_meta(f"{i:022d}", f"Song {i}", ["A"]) for i in range(120)]
+    client = PlaylistClient(many)
+    tracks = Tracks([meta["id"] for meta in many], client=client)
+    assert tracks.track_metas == many
+    assert client.batch_sizes == [50, 50, 20]
+
+    client.batch_sizes.clear()
+    Playlist(PLAYLIST_ID, client=client).delete_songs(m["id"] for m in many)
+    assert client.batch_sizes == [100, 20]
+    assert client.playlist == []
+
+
+@pytest.mark.parametrize("change", ["delete_songs", "add_songs"])
+def test_a_change_that_fails_halfway_is_seen(change):
+    from sung.base import Playlist
+
+    metas = [track_meta(f"{i:022d}", f"Song {i}", ["A"]) for i in range(150)]
+    client = PlaylistClient(metas)
+    playlist = Playlist(PLAYLIST_ID, client=client)
+    assert len(playlist) == 150
+
+    method = {
+        "delete_songs": "playlist_remove_all_occurrences_of_items",
+        "add_songs": "playlist_add_items",
+    }[change]
+    request = getattr(client, method)
+
+    def fail_on_the_second(playlist_id, items):
+        if len(items) < 100:
+            raise ConnectionError("lost")
+        request(playlist_id, items)
+
+    setattr(client, method, fail_on_the_second)
+    if change == "add_songs":
+        client.playlist = client.playlist[:20]
+        playlist = Playlist(PLAYLIST_ID, client=client)
+        assert len(playlist) == 20
+    with pytest.raises(ConnectionError):
+        getattr(playlist, change)([meta["id"] for meta in metas][20:])
+    assert len(playlist) == {"delete_songs": 50, "add_songs": 120}[change]

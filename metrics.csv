@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-24T08:21:11.408028Z
+timestamp,2026-12-24T08:21:15.990963Z
 commit_sha,7bb6d88bc2768d8adc64ce287f38d3c49b1ea088
 commit_message,"A playlist has track_ids and track_metas; links with a language are read
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.201591968536377
+collection_duration_seconds,1.3456811904907227

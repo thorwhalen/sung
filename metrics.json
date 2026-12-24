@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.0180103778839111,
+  "collection_duration_seconds": 0.9182205200195312,
   "commit_message": "A playlist has track_ids and track_metas; links with a language are read (#26)\n\n* A playlist has track_ids and track_metas; links with a language are read\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* Any language of a link is dropped\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "b84c12543538f0c01727df1c0e718a328d2f49ad",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-24T08:32:30.545562Z",
+  "timestamp": "2026-12-24T08:32:35.413224Z",
   "workflow_status": {}
 }

@@ -1,80 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T21:42:31.605114Z
-commit_sha,39933b8911786f9e61e14216787e1905b96945c5
-commit_message,"Fix song names holding ""by"", playlist references and stale playlist data (#24)
+timestamp,2026-12-24T08:21:11.408028Z
+commit_sha,7bb6d88bc2768d8adc64ce287f38d3c49b1ea088
+commit_message,"A playlist has track_ids and track_metas; links with a language are read
 
-* Fix song names holding ""by"", playlist references and stale playlist data
-
-- ""Stand by Me by Ben E. King"" is split on its last ""by"". When a text such as
-  ""Stand by Me"", read as a title and an artist, finds no such song by that
-  artist, the whole text is searched as a title.
-- PlaylistReader and Playlist turn a url, uri or href into the playlist id, as
-  the package's own example passes a url. Adding or removing tracks now also
-  drops data, audio_features and the other cached values.
-- Tracks are asked for 50 at a time and removed 100 at a time, the limits of
-  the Spotify API.
-- cast_track_key drops the query string of a copied track link.
-- TracksAnalysis puts the added dates on the right tracks (they were all
-  missing), and plot_features_scatter reads its columns from `data`.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-
-* Match names typed without accents, and forget the tracks after a failed change
-
-A cover titled 'Halo by Beyonce' won over the song by Beyoncé. A change in several
-requests may fail after the first ones went through.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-
-* Drop accents of Latin letters only
-
-In other scripts the mark makes another letter: pa and ha in Japanese, or the last letter
-of Tvoy and Tvoi in Russian. An accent that was typed counts when choosing between songs.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-
-* Count a typed accent for longer titles too
-
-'Schon' won over 'Schön - Remastered 2011' for the query 'Schön'.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-
-* Count a typed accent wherever the title has it
-
-'La Bohème' lost to 'Bohème' by another artist for the query 'Bohème - Aznavour'.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
-metrics.umpyre_stats.num_functions,158
+metrics.umpyre_stats.num_functions,161
 metrics.umpyre_stats.num_classes,116
-metrics.umpyre_stats.total_lines,5472
-metrics.umpyre_stats.empty_lines,885
-metrics.umpyre_stats.comment_lines,224
-metrics.umpyre_stats.docs_lines,388
-metrics.umpyre_stats.function_lines,2387
-metrics.umpyre_stats.empty_lines_ratio,0.16173245614035087
-metrics.umpyre_stats.comment_lines_ratio,0.04093567251461988
-metrics.umpyre_stats.function_lines_ratio,0.43622076023391815
-metrics.umpyre_stats.mean_lines_per_function,15.10759493670886
+metrics.umpyre_stats.total_lines,5494
+metrics.umpyre_stats.empty_lines,890
+metrics.umpyre_stats.comment_lines,225
+metrics.umpyre_stats.docs_lines,395
+metrics.umpyre_stats.function_lines,2402
+metrics.umpyre_stats.empty_lines_ratio,0.16199490353112486
+metrics.umpyre_stats.comment_lines_ratio,0.04095376774663269
+metrics.umpyre_stats.function_lines_ratio,0.4372042227884965
+metrics.umpyre_stats.mean_lines_per_function,14.919254658385093
 metrics.umpyre_stats.files_analyzed,9
-metrics.umpyre_stats.pypi_version,0.0.36
+metrics.umpyre_stats.pypi_version,0.0.37
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T21:38:08Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T21:44:35Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/thorwhalen/sung/actions/runs/51443859057
+metrics.workflow_status.run_url,https://github.com/thorwhalen/sung/actions/runs/51445191365
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.5421412300683373
-metrics.wily.maintainability_index,54.98220878495272
-metrics.wily.total_loc,7563
+metrics.wily.cyclomatic_avg,2.5358744394618835
+metrics.wily.maintainability_index,54.76829741092551
+metrics.wily.total_loc,7620
 metrics.wily.files_analyzed,20
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.3547451496124268
+collection_duration_seconds,1.201591968536377

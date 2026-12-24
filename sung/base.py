@@ -445,6 +445,15 @@ class PlaylistReader(Tracks, Mapping[TrackId, TrackMetadata]):
             self._tracks = Tracks(tracks=track_metas, client=self.client)
         return self._tracks
 
+    # Those of ``tracks``, which fetches them, and forgets them when the playlist changes.
+    @property
+    def track_ids(self) -> list[TrackId]:
+        return self.tracks.track_ids
+
+    @property
+    def track_metas(self) -> list[TrackMetadata]:
+        return self.tracks.track_metas
+
     def _fetch_track_metas(self) -> list[TrackMetadata]:
         track_metas = []
         offset = 0

@@ -550,6 +550,16 @@ def _mk_ref_key_templates(
     }
 
 
+def _plain_ref(ref: str) -> str:
+    """``ref`` without what a link copied from Spotify adds: a query, a language.
+
+    >>> _plain_ref("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc")
+    'https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh'
+    """
+    ref = ref.split("?")[0]
+    return re.sub(r"^(https://open\.spotify\.com/)intl-[A-Za-z-]+/", r"\1", ref)
+
+
 def _parse_ref_id(key_template, ref: str) -> str | None:
     """The id in ``ref`` if it matches ``key_template`` entirely, else None."""
     try:
@@ -602,13 +612,15 @@ def cast_track_key(
     >>> cast_track_key("4iV5W9uYEdYUVa79Axb7Rh", "uri")
     'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 
-    The query string of a link copied from Spotify is dropped:
+    The query string and the language of a link copied from Spotify are dropped:
 
     >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
     '4iV5W9uYEdYUVa79Axb7Rh'
+    >>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
+    '4iV5W9uYEdYUVa79Axb7Rh'
 
     """
-    track_key = track_key.split("?")[0]
+    track_key = _plain_ref(track_key)
     if target_kind not in _track_key_templates:
         raise ValueError(f"Unsupported target kind: {target_kind}")
     if src_kind is not None and src_kind not in _track_key_templates:
@@ -648,8 +660,9 @@ def ensure_playlist_id(playlist_spec: str) -> str:
         - playlist_spec - a playlist id, uri, url or href
 
     Returns:
-        The playlist ID. Query strings (e.g. ``?si=...``) are dropped; a string
-        matching no known format is returned as is (assumed to be an id).
+        The playlist ID. The query string (e.g. ``?si=...``) and the language
+        (e.g. ``intl-fr/``) of a link are dropped; a string matching no known format
+        is returned as is (assumed to be an id).
 
     Examples:
 
@@ -664,7 +677,7 @@ def ensure_playlist_id(playlist_spec: str) -> str:
     >>> ensure_playlist_id("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc")
     '37i9dQZF1DXcBWIGoYBM5M'
     """
-    spec = playlist_spec.split("?")[0]
+    spec = _plain_ref(playlist_spec)
     for key_template in _playlist_key_templates.values():
         if (playlist_id := _parse_ref_id(key_template, spec)) is not None:
             return playlist_id

@@ -82,6 +82,20 @@ def test_cast_track_key_rejects_unknown_target_kind():
         cast_track_key(TRACK_ID, "playlist")
 
 
+@pytest.mark.parametrize("language", ["intl-fr", "intl-pt-BR"])
+@pytest.mark.parametrize("query", ["", "?si=abc"])
+def test_the_language_of_a_link_is_dropped(language, query):
+    base = f"https://open.spotify.com/{language}"
+    assert cast_track_key(f"{base}/track/{TRACK_ID}{query}", "id") == TRACK_ID
+    assert cast_track_key(f"{base}/track/{TRACK_ID}", "id", src_kind="url") == TRACK_ID
+    assert ensure_playlist_id(f"{base}/playlist/{TRACK_ID}{query}") == TRACK_ID
+
+
+def test_a_link_to_something_else_is_not_a_track():
+    with pytest.raises(ValueError, match="Could not detect source kind"):
+        cast_track_key(f"https://open.spotify.com/intl-fr/album/{TRACK_ID}")
+
+
 def test_track_ref_patterns_are_anchored():
     """Patterns must be anchored, else a 22-char id embedded in junk matches."""
     import re

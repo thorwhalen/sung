@@ -82,7 +82,7 @@ def test_cast_track_key_rejects_unknown_target_kind():
         cast_track_key(TRACK_ID, "playlist")
 
 
-@pytest.mark.parametrize("language", ["intl-fr", "intl-pt-BR"])
+@pytest.mark.parametrize("language", ["intl-fr", "intl-es-419"])
 @pytest.mark.parametrize("query", ["", "?si=abc"])
 def test_the_language_of_a_link_is_dropped(language, query):
     base = f"https://open.spotify.com/{language}"

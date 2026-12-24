@@ -557,7 +557,7 @@ def _plain_ref(ref: str) -> str:
     'https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh'
     """
     ref = ref.split("?")[0]
-    return re.sub(r"^(https://open\.spotify\.com/)intl-[A-Za-z-]+/", r"\1", ref)
+    return re.sub(r"^(https://open\.spotify\.com/)intl-[^/]+/", r"\1", ref)
 
 
 def _parse_ref_id(key_template, ref: str) -> str | None:

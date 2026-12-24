@@ -325,3 +325,24 @@ def test_a_change_that_fails_halfway_is_seen(change):
     with pytest.raises(ConnectionError):
         getattr(playlist, change)([meta["id"] for meta in metas][20:])
     assert len(playlist) == {"delete_songs": 50, "add_songs": 120}[change]
+
+
+def test_a_playlist_has_the_ids_and_metadata_of_its_tracks(metas):
+    from sung.base import Playlist
+
+    playlist = Playlist(PLAYLIST_ID, client=PlaylistClient(metas))
+    assert playlist.track_ids == [TRACK_ID_1, TRACK_ID_2]
+    assert playlist.track_metas == list(metas)
+
+    del playlist[TRACK_ID_1]
+    assert playlist.track_ids == [TRACK_ID_2]
+    assert [meta["id"] for meta in playlist.track_metas] == [TRACK_ID_2]
+
+
+def test_an_empty_playlist_has_no_ids(metas):
+    from sung.base import Playlist
+
+    client = PlaylistClient(metas)
+    client.playlist = []
+    playlist = Playlist(PLAYLIST_ID, client=client)
+    assert list(playlist.track_ids) == list(playlist.track_metas) == []

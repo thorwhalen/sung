@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T21:43:43Z",
+  "built_at": "2026-12-24T08:33:49Z",
   "package": {
     "name": "sung",
-    "version": "0.0.37",
+    "version": "0.0.38",
     "display_name": "sung",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4140cb9086d58dc47ff446e65c3772970cd35349",
-    "short_commit": "4140cb9",
+    "commit": "6229fdb5852b4be5f68d9ac9e06bcc45332b5125",
+    "short_commit": "6229fdb",
     "branch": "main",
     "tags": [
-      "0.0.37"
+      "0.0.38"
     ],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/sung",
-    "commit_url": "https://github.com/thorwhalen/sung/commit/4140cb9086d58dc47ff446e65c3772970cd35349",
+    "commit_url": "https://github.com/thorwhalen/sung/commit/6229fdb5852b4be5f68d9ac9e06bcc45332b5125",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/sung",
-    "sha": "39933b8911786f9e61e14216787e1905b96945c5",
+    "sha": "b84c12543538f0c01727df1c0e718a328d2f49ad",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51444671333",
-    "run_url": "https://github.com/thorwhalen/sung/actions/runs/51444671333",
+    "run_id": "51546212580",
+    "run_url": "https://github.com/thorwhalen/sung/actions/runs/51546212580",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -64,13 +64,15 @@
   "pypi": {
     "checked": true,
     "latest": "0.0.37",
-    "relation": "same",
+    "relation": "ahead",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/sung && cd sung\ngit checkout 4140cb9086d58dc47ff446e65c3772970cd35349\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/ misc/",
+  "reproduce": "git clone https://github.com/thorwhalen/sung && cd sung\ngit checkout 6229fdb5852b4be5f68d9ac9e06bcc45332b5125\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/ misc/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.38) is ahead of the latest release on PyPI (0.0.37): these docs describe unreleased code."
+    ]
   }
 }

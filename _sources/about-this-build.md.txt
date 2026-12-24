@@ -5,19 +5,21 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 21:43 UTC** from commit <a href="https://github.com/thorwhalen/sung/commit/4140cb9086d58dc47ff446e65c3772970cd35349"><code>4140cb9</code></a> on branch <code>main</code>, for **sung 0.0.37** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 08:33 UTC** from commit <a href="https://github.com/thorwhalen/sung/commit/6229fdb5852b4be5f68d9ac9e06bcc45332b5125"><code>6229fdb</code></a> on branch <code>main</code>, for **sung 0.0.38** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.38) is ahead of the latest release on PyPI (0.0.37): these docs describe unreleased code.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/sung/commit/4140cb9086d58dc47ff446e65c3772970cd35349"><code>4140cb9086d58dc47ff446e65c3772970cd35349</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/sung/commit/6229fdb5852b4be5f68d9ac9e06bcc45332b5125"><code>6229fdb5852b4be5f68d9ac9e06bcc45332b5125</code></a> |
 | Branch | <code>main</code> |
-| Tags at this commit | <code>0.0.37</code> |
+| Tags at this commit | <code>0.0.38</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/thorwhalen/sung</code> |
 
@@ -26,9 +28,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/sung</code> |
-| Run | <a href="https://github.com/thorwhalen/sung/actions/runs/51444671333">51444671333</a> |
+| Run | <a href="https://github.com/thorwhalen/sung/actions/runs/51546212580">51546212580</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>39933b8911786f9e61e14216787e1905b96945c5</code> (in the history of the built commit) |
+| Event commit | <code>b84c12543538f0c01727df1c0e718a328d2f49ad</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53,13 +55,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/sung/0.0.37/">0.0.37</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/sung/0.0.37/">0.0.37</a>, older than the documented version (0.0.38).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/sung && cd sung
-git checkout 4140cb9086d58dc47ff446e65c3772970cd35349
+git checkout 6229fdb5852b4be5f68d9ac9e06bcc45332b5125
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/ misc/
 ```

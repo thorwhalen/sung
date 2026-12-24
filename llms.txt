@@ -15,7 +15,7 @@
 - [sung.tools](_autosummary/sung.tools.html.md): Tools using sung
 - [sung.util](_autosummary/sung.util.html.md): Utility functions for the sung package.
 - [For AI agents](ai-agents.html.md): sung ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 21:43 UTC from commit 4140cb9 on branch main, for sung 0....
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 08:33 UTC from commit 6229fdb on branch main, for sung 0....
 
 ## Optional
 

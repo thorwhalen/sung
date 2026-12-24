@@ -223,10 +223,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
@@ -241,8 +243,9 @@ Ensure that a playlist ID is in the correct format.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 * **Returns:**
-  The playlist ID. Query strings (e.g. `?si=...`) are dropped; a string
-  matching no known format is returned as is (assumed to be an id).
+  The playlist ID. The query string (e.g. `?si=...`) and the language
+  (e.g. `intl-fr/`) of a link are dropped; a string matching no known format
+  is returned as is (assumed to be an id).
 
 ### Examples
 
@@ -287,10 +290,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 

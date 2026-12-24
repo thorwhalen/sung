@@ -1,4 +1,4 @@
-> built 2026-12-23 21:43 UTC from 4140cb9 (main) · sung 0.0.37. Details: build_info.json
+> built 2026-12-24 08:33 UTC from 6229fdb (main) · sung 0.0.38. Details: build_info.json
 
 # index.html.md
 
@@ -521,10 +521,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
@@ -539,8 +541,9 @@ Ensure that a playlist ID is in the correct format.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 * **Returns:**
-  The playlist ID. Query strings (e.g. `?si=...`) are dropped; a string
-  matching no known format is returned as is (assumed to be an id).
+  The playlist ID. The query string (e.g. `?si=...`) and the language
+  (e.g. `intl-fr/`) of a link are dropped; a string matching no known format
+  is returned as is (assumed to be an id).
 
 ### Examples
 
@@ -585,10 +588,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
@@ -2545,10 +2550,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
@@ -2584,8 +2591,9 @@ Ensure that a playlist ID is in the correct format.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 * **Returns:**
-  The playlist ID. Query strings (e.g. `?si=...`) are dropped; a string
-  matching no known format is returned as is (assumed to be an id).
+  The playlist ID. The query string (e.g. `?si=...`) and the language
+  (e.g. `intl-fr/`) of a link are dropped; a string matching no known format
+  is returned as is (assumed to be an id).
 
 ### Examples
 
@@ -2630,10 +2638,12 @@ Convert a Spotify track key between different formats.
 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
-The query string of a link copied from Spotify is dropped:
+The query string and the language of a link copied from Spotify are dropped:
 
 ```pycon
 >>> cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")
+'4iV5W9uYEdYUVa79Axb7Rh'
+>>> cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")
 '4iV5W9uYEdYUVa79Axb7Rh'
 ```
 
@@ -2755,18 +2765,20 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 21:43 UTC** from commit 4140cb9 on branch main, for **sung 0.0.37** (from pyproject.toml).
+This documentation was built on **2026-12-24 08:33 UTC** from commit 6229fdb on branch main, for **sung 0.0.38** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.38) is ahead of the latest release on PyPI (0.0.37): these docs describe unreleased code.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 4140cb9086d58dc47ff446e65c3772970cd35349 |
+| Commit              | 6229fdb5852b4be5f68d9ac9e06bcc45332b5125 |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.37                                   |
+| Tags at this commit | 0.0.38                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/thorwhalen/sung       |
 
@@ -2775,9 +2787,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/sung                                                               |
-| Run          | 51444671333                                                                   |
+| Run          | 51546212580                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 39933b8911786f9e61e14216787e1905b96945c5 (in the history of the built commit) |
+| Event commit | b84c12543538f0c01727df1c0e718a328d2f49ad (in the history of the built commit) |
 
 ## Tools
 
@@ -2802,13 +2814,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.37, the same as the documented version.
+Latest release: 0.0.37, older than the documented version (0.0.38).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/sung && cd sung
-git checkout 4140cb9086d58dc47ff446e65c3772970cd35349
+git checkout 6229fdb5852b4be5f68d9ac9e06bcc45332b5125
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/ misc/
 ```

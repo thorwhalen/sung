@@ -820,6 +820,16 @@
     <span class="p">}</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_plain_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``ref`` without what a link copied from Spotify adds: a query, a language.</span>
+
+<span class="sd">    &gt;&gt;&gt; _plain_ref("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc")</span>
+<span class="sd">    'https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh'</span>
+<span class="sd">    """</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"?"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(https://open\.spotify\.com/)intl-[^/]+/"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_parse_ref_id</span><span class="p">(</span><span class="n">key_template</span><span class="p">,</span> <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The id in ``ref`` if it matches ``key_template`` entirely, else None."""</span>
     <span class="k">try</span><span class="p">:</span>
@@ -874,13 +884,15 @@
 <span class="sd">    &gt;&gt;&gt; cast_track_key("4iV5W9uYEdYUVa79Axb7Rh", "uri")</span>
 <span class="sd">    'spotify:track:4iV5W9uYEdYUVa79Axb7Rh'</span>
 
-<span class="sd">    The query string of a link copied from Spotify is dropped:</span>
+<span class="sd">    The query string and the language of a link copied from Spotify are dropped:</span>
 
 <span class="sd">    &gt;&gt;&gt; cast_track_key("https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh?si=abc", "id")</span>
 <span class="sd">    '4iV5W9uYEdYUVa79Axb7Rh'</span>
+<span class="sd">    &gt;&gt;&gt; cast_track_key("https://open.spotify.com/intl-fr/track/4iV5W9uYEdYUVa79Axb7Rh", "id")</span>
+<span class="sd">    '4iV5W9uYEdYUVa79Axb7Rh'</span>
 
 <span class="sd">    """</span>
-    <span class="n">track_key</span> <span class="o">=</span> <span class="n">track_key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"?"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">track_key</span> <span class="o">=</span> <span class="n">_plain_ref</span><span class="p">(</span><span class="n">track_key</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">target_kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_track_key_templates</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported target kind: </span><span class="si">{</span><span class="n">target_kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">src_kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">src_kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_track_key_templates</span><span class="p">:</span>
@@ -923,8 +935,9 @@
 <span class="sd">        - playlist_spec - a playlist id, uri, url or href</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        The playlist ID. Query strings (e.g. ``?si=...``) are dropped; a string</span>
-<span class="sd">        matching no known format is returned as is (assumed to be an id).</span>
+<span class="sd">        The playlist ID. The query string (e.g. ``?si=...``) and the language</span>
+<span class="sd">        (e.g. ``intl-fr/``) of a link are dropped; a string matching no known format</span>
+<span class="sd">        is returned as is (assumed to be an id).</span>
 
 <span class="sd">    Examples:</span>
 
@@ -939,7 +952,7 @@
 <span class="sd">    &gt;&gt;&gt; ensure_playlist_id("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc")</span>
 <span class="sd">    '37i9dQZF1DXcBWIGoYBM5M'</span>
 <span class="sd">    """</span>
-    <span class="n">spec</span> <span class="o">=</span> <span class="n">playlist_spec</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"?"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">_plain_ref</span><span class="p">(</span><span class="n">playlist_spec</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">key_template</span> <span class="ow">in</span> <span class="n">_playlist_key_templates</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">playlist_id</span> <span class="o">:=</span> <span class="n">_parse_ref_id</span><span class="p">(</span><span class="n">key_template</span><span class="p">,</span> <span class="n">spec</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">playlist_id</span>
@@ -1056,7 +1069,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=301b7c57"></script>
+</div><script src="../../_static/documentation_options.js?v=926c8d10"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
